@@ -6,7 +6,29 @@
     if (!$conn) {
         die("Connection failed: " . mysqli_connect_error());
     }
+
     $sql = "SELECT * FROM BookView;";
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        if ($_POST["submit"] === "submit") {
+            $_SESSION["first"] = $_POST["first"] ?? "";
+            $_SESSION["last"] = $_POST["last"] ?? "";
+            $_SESSION["email"] = $_POST["email"] ?? "";
+            $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
+
+            header("Location: checkout.php");
+        }
+        elseif ($_POST["submit"] === "search") {
+            $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
+            $search = $_POST["search"];
+            $sql = "SELECT * FROM BookView WHERE Name LIKE '%$search%' OR Author LIKE '%$search%'" ;
+        } 
+    }
+
+    if (!isset($_SESSION["cart"])) {
+        $_SESSION["cart"] = [];
+    }
+
     $res = mysqli_query($conn, $sql);
     $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
 
@@ -17,7 +39,7 @@
     function createBookInfo($row) {
         $title = $row["Name"];
         $author = $row["Author"];
-        $date = $row["Date"];
+        $date = substr($row["Date"], 0, 4);
         $id = $row["BookID"];
 
         $disabled = false;
@@ -25,7 +47,13 @@
         $unavailable = ($row["Available"] < 1);
 
         if (isset($_SESSION["cart"])) {
-            $disabled = (isset($_SESSION["cart"][$id]) || count($_SESSION["cart"]) >= 5);
+            foreach ($_SESSION["cart"] as $cartItem) {
+                if ($cartItem["BookID"] === $id) {
+                    $disabled = true;
+                    break;
+                }
+            }
+            $disabled = $disabled || count($_SESSION["cart"]) >= 5;
         }
 
         echo "<div class='book'>
@@ -47,15 +75,6 @@
         }
         echo "</button></div>";
     }
-
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $_SESSION["first"] = $_POST["first"] ?? "";
-        $_SESSION["last"] = $_POST["last"] ?? "";
-        $_SESSION["email"] = $_POST["email"] ?? "";
-        $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
-        
-        header("Location: checkout.php");
-    }
 ?>
 
 <!DOCTYPE html>
@@ -74,6 +93,13 @@
             <h1>Library Catalog</h1>
         </header>
         <main>
+            <div class="search">
+                <form method="post" autocomplete="off" id="search-form">
+                    <input name="search" type="text" id="search">
+                    <button type="submit" name="submit" value="search" id="search-button">Search</button>
+                    <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>"?>
+                </form>
+             </div>
             <form method="post" autocomplete="off" id="form">
                 <div class="book-grid" data-id="<?= htmlspecialchars(json_encode($books)); ?>" id="books">
                     <?php foreach($books as $row) {
@@ -102,11 +128,15 @@
                         <h4><i>(Maximum of 5)</i></h4>
                         <ul id="cart-list">
                         </ul>
-                        <input type="hidden" id="cart-data" name="cart">
+                        <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>"?>
                     </div>
                     <div class="submit">
                         <button id="reset" name="reset" type="reset" formnovalidate>Remove All</button>
-                        <button name="submit" type="submit" id="submit" disabled>Check Out</button>
+                        <button name="submit" type="submit" id="submit" value="submit" 
+                        <?php if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
+                            echo "disabled";
+                        }
+                        ?>>Check Out</button>
                     </div>
                 </div>
             </form>

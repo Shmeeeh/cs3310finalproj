@@ -4,7 +4,11 @@ const cart_list = document.getElementById("cart-list");
 const remove_all = document.getElementById("reset");
 const submit = document.getElementById("submit");
 const form = document.getElementById("form");
-let cart = [];
+
+const search_form = document.getElementById("search-form");
+const search_cart_data = document.getElementById("search-cart-data");
+const cart_data = document.getElementById("cart-data");
+let cart = JSON.parse(cart_data.getAttribute("data-id"));
 
 function create_cart() {
     cart_list.innerHTML= "";
@@ -25,12 +29,12 @@ function create_cart() {
             if (cart.length === 4) {
                 let cart_ids = [];
                 for (let jj = 0; jj < cart.length; jj++) {
-                    cart_ids.push(cart[jj]["id"]);
+                    cart_ids.push(cart[jj]["BookID"]);
                 }
 
                 for (let jj = 0; jj < book_array.length; jj++) {
                     const button = document.getElementById("add-" + book_array[jj]["BookID"]);
-                    if (!cart_ids.includes(jj)) {
+                    if (!cart_ids.includes(book_array[jj]["BookID"])) {
                         button.disabled = false;
                     }
                     
@@ -68,7 +72,7 @@ for (let ii = 0; ii < book_array.length; ii++) {
     })
 }
 
-reset.addEventListener("click", () => {
+remove_all.addEventListener("click", () => {
     cart = [];
     cart_list.innerHTML = "";
     submit.disabled = true;
@@ -82,6 +86,14 @@ reset.addEventListener("click", () => {
 
 form.addEventListener("submit", () => {
     const jsonCart = JSON.stringify(cart);
-    const cartInput = document.getElementById("cart-data");
-    cartInput.value = jsonCart;
+    cart_data.value = jsonCart;
+});
+
+search_form.addEventListener("submit", () => {
+    const jsonCart = JSON.stringify(cart);
+    search_cart_data.value = jsonCart;
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  create_cart();
 });
