@@ -23,8 +23,8 @@
             $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ?");
             $stmt->bind_param("ss", $search_title, $search_author);
             $stmt->execute();
-            $books = $stmt->get_result();
-            $stmt->close();
+            $res = $stmt->get_result();
+            $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
         } 
     }
     else {

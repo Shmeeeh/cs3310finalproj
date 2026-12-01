@@ -3,12 +3,18 @@ const book_array = JSON.parse(book_data.getAttribute("data-id"));
 const cart_list = document.getElementById("cart-list");
 const remove_all = document.getElementById("reset");
 const submit = document.getElementById("submit");
-const form = document.getElementById("form");
+const form = document.getElementById("submit-form");
 
 const search_form = document.getElementById("search-form");
 const search_cart_data = document.getElementById("search-cart-data");
 const cart_data = document.getElementById("cart-data");
 let cart = JSON.parse(cart_data.getAttribute("data-id"));
+
+function check_restricted(book) {
+    if (book["Restricted"] === 1 || book["Available"] < 1) {
+        return true;
+    }
+}
 
 function create_cart() {
     cart_list.innerHTML= "";
@@ -34,7 +40,7 @@ function create_cart() {
 
                 for (let jj = 0; jj < book_array.length; jj++) {
                     const button = document.getElementById("add-" + book_array[jj]["BookID"]);
-                    if (!cart_ids.includes(book_array[jj]["BookID"])) {
+                    if (!cart_ids.includes(book_array[jj]["BookID"]) && !(check_restricted(book_array[jj]))) {
                         button.disabled = false;
                     }
                     
@@ -64,6 +70,7 @@ function add_to_cart(book) {
 for (let ii = 0; ii < book_array.length; ii++) {
     const button = document.getElementById("add-" + book_array[ii]["BookID"]);
     button.addEventListener("click", () => {
+        console.log("button pressed");
         if (cart.length < 5) {
             button.disabled = true;
             add_to_cart(book_array[ii]);
@@ -78,7 +85,8 @@ remove_all.addEventListener("click", () => {
     submit.disabled = true;
     for (let ii = 0; ii < book_array.length; ii++) {
         const button = document.getElementById("add-" + book_array[ii]["BookID"]);
-        if (!(book_array[ii]["Restricted"] === "1" || parseInt(book_array[ii]["Available"]) < 1)) {
+        console.log(book_array[ii]["Name"] + book_array[ii]["Restricted"])
+        if (!check_restricted(book_array[ii])) {
             button.disabled = false;
         }
     }  
