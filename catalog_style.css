@@ -35,7 +35,40 @@ p {
     font-size: 18px;
 }
 
-form {
+#search-form {
+    display: flex;
+    width: 68%;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+#search-form input {
+    width: 100%;
+    display: flex;
+    flex-flow: row nowrap;
+    margin-left: 2px;
+}
+
+.search-div {
+    width: 45%;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-div label {
+    margin: 4px;
+}
+
+#search-button {
+    padding: 12px;
+}
+
+#submit-form {
     display:flex;
 }
 
@@ -157,7 +190,6 @@ button {
     border-radius: 5px;
     background-color: white;
     font-size: 17px;
-    margin-left: auto;
 }
 
 button:hover {
@@ -181,6 +213,7 @@ button:hover {
 
 .cart-item button {
     padding: 8px 12px;
+    margin-left: auto;
 }
 
 .checkout-page {

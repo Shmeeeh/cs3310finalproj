@@ -7,8 +7,6 @@
         die("Connection failed: " . mysqli_connect_error());
     }
 
-    $sql = "SELECT * FROM BookView;";
-
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($_POST["submit"] === "submit") {
             $_SESSION["first"] = $_POST["first"] ?? "";
@@ -20,20 +18,29 @@
         }
         elseif ($_POST["submit"] === "search") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
-            $search = $_POST["search"];
-            $sql = "SELECT * FROM BookView WHERE Name LIKE '%$search%' OR Author LIKE '%$search%'" ;
+            $search_title = "%" . $_POST["title"] . "%";
+            $search_author = "%" . $_POST["author"] . "%";
+            $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ?");
+            $stmt->bind_param("ss", $search_title, $search_author);
+            $stmt->execute();
+            $books = $stmt->get_result();
+            $stmt->close();
         } 
+    }
+    else {
+        //Don't need to bind since there's no user input
+        $sql = "SELECT * FROM BookView;";
+        $res = mysqli_query($conn, $sql);
+        $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
     }
 
     if (!isset($_SESSION["cart"])) {
         $_SESSION["cart"] = [];
     }
 
-    $res = mysqli_query($conn, $sql);
-    $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
-
     //echo json_encode($books);
     mysqli_close($conn);
+    
 
     //This function creates a <div> with information at a given index in a book array
     function createBookInfo($row) {
@@ -93,14 +100,19 @@
             <h1>Library Catalog</h1>
         </header>
         <main>
-            <div class="search">
-                <form method="post" autocomplete="off" id="search-form">
-                    <input name="search" type="text" id="search">
-                    <button type="submit" name="submit" value="search" id="search-button">Search</button>
-                    <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>"?>
-                </form>
-             </div>
-            <form method="post" autocomplete="off" id="form">
+            <form method="post" autocomplete="off" id="search-form">
+                <div class="search-div">
+                    <label for="search-title">Title:</label>
+                    <input name="title" type="text" id="search-title">
+                </div>
+                <div class="search-div">
+                    <label for="search-author">Author:</label>
+                    <input name="author" type="text" id="search-author">
+                </div>
+                <button type="submit" name="submit" value="search" id="search-button">Search</button>
+                <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
+            </form>
+            <form method="post" autocomplete="off" id="submit-form">
                 <div class="book-grid" data-id="<?= htmlspecialchars(json_encode($books)); ?>" id="books">
                     <?php foreach($books as $row) {
                         createBookInfo($row);
@@ -142,7 +154,7 @@
             </form>
         </main>
         <footer>
-            <p>Created by Brynn Sidelinger | Contact at <a href="mailto:bks1029@usnh.edu">bks1029@usnh.edu</a></p>
+            <p>© 2026 Maple Leaf Library</a></p>
         </footer>
     </body>
 </html>

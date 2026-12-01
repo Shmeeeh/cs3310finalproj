@@ -90,7 +90,7 @@
                 </div>
             </main>
             <footer>
-                <p>Created by Brynn Sidelinger | Contact at <a href="mailto:bks1029@usnh.edu">bks1029@usnh.edu</a></p>
+                <p>© 2026 Maple Leaf Library</a></p>
             </footer>
         </div>
     </body>
