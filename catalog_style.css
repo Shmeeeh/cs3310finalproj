@@ -11,12 +11,29 @@ header, footer {
     text-align: center;
     background-color: #282C80;
     color: white;
+}
+
+footer {
     padding: 20px;
+}
+
+.nav {
+    display: inline-block;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 20px 60px;
+}
+
+.nav:hover {
+    background-color: #242568;
+    text-decoration: underline;
 }
 
 h1 {
     font-family: "Libre Caslon Condensed";
-    font-size: 36px;
+    font-size: 40px;
+    padding-top: 20px;
 }
 
 p, h3, label, li {

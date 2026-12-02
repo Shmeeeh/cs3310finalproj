@@ -48,6 +48,7 @@
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
         $id = $row["BookID"];
+        $cover = "bookImages/dracula.jpeg";
 
         $disabled = false;
         $restricted = $row["Restricted"];
@@ -98,6 +99,15 @@
     <body>
         <header>
             <h1>Library Catalog</h1>
+            <nav>
+                <ul>
+                    <a href="#"><li class="nav">Home</li></a>
+                    <a href="#"><li class="nav">About</li></a>
+                    <a href="catalog.php"><li class="nav">Catalog</li></a>
+                    <a href="#"><li class="nav">Account</li></a>
+                    <a href="#"><li class="nav">Log Out</li></a>
+                </ul>
+            </nav>
         </header>
         <main>
             <form method="post" autocomplete="off" id="search-form">

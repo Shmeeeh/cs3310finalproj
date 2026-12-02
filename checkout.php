@@ -26,7 +26,7 @@
         foreach($_SESSION["order"] as $book) {
             $title = $book["Name"];
             $author = $book["Author"];
-            $cover = $book["cover"];
+            $cover = "bookImages/dracula.jpeg";
             $date = $book["Date"];
             echo "<div class='book'>
                 <img src='$cover' alt='Cover of $title by $author'>
@@ -50,6 +50,15 @@
         <div class="checkout-page">
             <header>
                 <h1>Library Checkout</h1>
+                <nav>
+                    <ul>
+                        <a href="#"><li class="nav">Home</li></a>
+                        <a href="#"><li class="nav">About</li></a>
+                        <a href="catalog.php"><li class="nav">Catalog</li></a>
+                        <a href="#"><li class="nav">Account</li></a>
+                        <a href="#"><li class="nav">Log Out</li></a>
+                    </ul>
+                </nav>
             </header>
             <main class="checkout-body">
                 <div class="message">
