@@ -35,7 +35,7 @@
     $stmt->close();
     $conn->close();
 
-    if ($res) {
+    if ($member) {
         $_SESSION['login'] = TRUE;
         $_SESSION['account'] = $member;
         header('Location: account.php');
