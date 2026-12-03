@@ -1,9 +1,9 @@
 <?php 
     session_start();
-    // if (isset($_SESSION["login"])) {
-    //     header("Location: account.php");
-    //     exit;
-    // }
+    if (isset($_SESSION["login"])) {
+        header("Location: account.php");
+        exit;
+    }
 
     $errormsg = "";
     if (isset($_SESSION["error"])) {

@@ -79,21 +79,26 @@
         echo "<div class='book'>
         <img src='$cover' alt='Cover of $title by $author'>
         <h3>$title</h3>
-        <p>$author, $date</p>
-        <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
-        if ($disabled || $restricted || $unavailable) {
-            echo "disabled";
+        <p>$author, $date</p>";
+
+        if (isset($_SESSION["login"])) {
+            echo "
+            <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
+            if ($disabled || $restricted || $unavailable) {
+                echo "disabled";
+            }
+            if ($restricted) {
+                echo ">Restricted";
+            }
+            elseif ($unavailable) {
+                echo ">Unavailable";
+            }
+            else {
+                echo ">Add";
+            }
+            echo "</button>";
         }
-        if ($restricted) {
-            echo ">Restricted";
-        }
-        elseif ($unavailable) {
-            echo ">Unavailable";
-        }
-        else {
-            echo ">Add";
-        }
-        echo "</button></div>";
+        echo "</div>";
     }
 ?>
 
@@ -117,7 +122,7 @@
                     <a href="#"><li class="nav">About</li></a>
                     <a href="catalog.php"><li class="nav">Catalog</li></a>
                     <a href="#"><li class="nav">Account</li></a>
-                    <a href="#"><li class="nav">Log Out</li></a>
+                    <a href="logout.php"><li class="nav">Log Out</li></a>
                 </ul>
             </nav>
         </header>

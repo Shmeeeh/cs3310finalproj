@@ -57,7 +57,7 @@
                         <a href="#"><li class="nav">About</li></a>
                         <a href="catalog.php"><li class="nav">Catalog</li></a>
                         <a href="#"><li class="nav">Account</li></a>
-                        <a href="#"><li class="nav">Log Out</li></a>
+                        <a href="logout.php"><li class="nav">Log Out</li></a>
                     </ul>
                 </nav>
             </header>

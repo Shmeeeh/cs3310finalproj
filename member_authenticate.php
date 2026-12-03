@@ -30,14 +30,15 @@
     $res = $stmt->get_result();
 
     // should interpret it as a single array (i.e. $member['Email'] = "email@is.here")
-    $member = $res->fetch_assoc();
+    $account = $res->fetch_assoc();
 
     $stmt->close();
     $conn->close();
 
-    if ($res) {
+    if ($account) {
         $_SESSION['login'] = TRUE;
-        $_SESSION['account'] = $member;
+        $_SESSION['account'] = $account;
+        $_SESSION['privilege'] = "Member";
         header('Location: account.php');
     }
     else {
