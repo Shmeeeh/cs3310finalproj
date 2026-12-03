@@ -33,7 +33,7 @@
     }
     else {
         //Don't need to bind since there's no user input
-        $sql = "SELECT * FROM BookView ORDER BY Date;";
+        $sql = "SELECT * FROM BookView;";
         $res = mysqli_query($conn, $sql);
         $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
     }
