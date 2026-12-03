@@ -22,7 +22,13 @@
     $sanitized_p = filter_var($password, FILTER_SANITIZE_STRING);
 
     // prepare and bind
-    $stmt = $conn->prepare("select * from Member where (Email=? and Password=?);");
+    if ($_POST["login"] === "employee") {
+        $stmt = $conn->prepare("select * from EmployeeView where (Email=? and Password=?);");
+    }
+    else {
+        $stmt = $conn->prepare("select * from MemberView where (Email=? and Password=?);");
+    }
+    
     $stmt->bind_param("ss", $sanitized_e, $sanitized_p);
 
     // execute query
@@ -38,7 +44,12 @@
     if ($account) {
         $_SESSION['login'] = TRUE;
         $_SESSION['account'] = $account;
-        $_SESSION['privilege'] = "Member";
+        if ($_POST["login"] === "Employee") {
+            $_SESSION['privilege'] = "Admin";
+        }
+        else {
+            $_SESSION['privilege'] = "Member";
+        }
         header('Location: account.php');
     }
     else {

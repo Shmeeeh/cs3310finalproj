@@ -24,14 +24,15 @@
         <hr>
         <fieldset>
             <h2>member login temporary</h2>
-        <form method="post" action="member_authenticate.php">
+        <form method="post" action="authenticate.php">
             <label for="email">Email:</label>
-            <input name="email" id="email" type="text" class="text-input" required></input>
+            <input name="email" id="email" type="text" class="text-input" required autocomplete="off"></input>
             <br>
             <label for="password">Password:</label>
-            <input name="password" id="password" type="password" class="text-input" required></input>
+            <input name="password" id="password" type="password" class="text-input" required autocomplete="off"></input>
             <br>
-            <input type="submit" name="login" value="Login"></input>
+            <button type="submit" name="login" value="member">Member Login</button>
+            <button type="submit" name="login" value="employee">Employee Login</button>
         </form>
         </fieldset>
         <hr>
