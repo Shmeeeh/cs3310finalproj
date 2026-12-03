@@ -1,9 +1,9 @@
 <?php 
     session_start();
-    if (isset($_SESSION["login"])) {
-        header("Location: welcome.php");
-        exit;
-    }
+    // if (isset($_SESSION["login"])) {
+    //     header("Location: account.php");
+    //     exit;
+    // }
 
     $errormsg = "";
     if (isset($_SESSION["error"])) {
@@ -15,7 +15,6 @@
 <html>
     <head>
         <title>Login</title>
-        <link href="lab11style.css" rel="stylesheet">
     </head>
 
     <body>
@@ -24,12 +23,13 @@
         <?=$errormsg;?>
         <hr>
         <fieldset>
-        <form method="post" action="authenticate.php">
-            <label for="user">Username:</label>
-            <input name="user" id="user" type="text" class="text-input" required></input>
+            <h2>member login temporary</h2>
+        <form method="post" action="member_authenticate.php">
+            <label for="email">Email:</label>
+            <input name="email" id="email" type="text" class="text-input" required></input>
             <br>
-            <label for="pass">Password:</label>
-            <input name="pass" id="pass" type="password" class="text-input" required></input>
+            <label for="password">Password:</label>
+            <input name="password" id="password" type="password" class="text-input" required></input>
             <br>
             <input type="submit" name="login" value="Login"></input>
         </form>

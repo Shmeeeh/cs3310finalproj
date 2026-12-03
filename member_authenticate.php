@@ -15,23 +15,27 @@
     $password = $_POST['password'];
 
     // sanitize here:
+    // $sanitized_e = $email;
+    // $sanitized_p = $password;
+
     $sanitized_e = filter_var($email, FILTER_SANITIZE_EMAIL);
     $sanitized_p = filter_var($password, FILTER_SANITIZE_STRING);
+
     // prepare and bind
-    $stmt = $connect->prepare("select * from Employee where (email=? and password=?);");
+    $stmt = $conn->prepare("select * from Member where (Email=? and Password=?);");
     $stmt->bind_param("ss", $sanitized_e, $sanitized_p);
 
     // execute query
     $stmt->execute();
-    $res = $stmt->fetch();
+    $res = $stmt->get_result();
 
     // should interpret it as a single array (i.e. $member['Email'] = "email@is.here")
-    $member = mysqli_fetch_assoc($res, MYSQLI_ASSOC);
+    $member = $res->fetch_assoc();
 
     $stmt->close();
-    $connect->close();
+    $conn->close();
 
-    if ($result) {
+    if ($res) {
         $_SESSION['login'] = TRUE;
         $_SESSION['name'] = $member['Name'];
         header('Location: account.php');
