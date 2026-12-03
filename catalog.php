@@ -48,7 +48,7 @@
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
         $id = $row["BookID"];
-        $cover = "bookImages/dracula.jpeg";
+        $cover = "bookImages/".strval($id).".jpeg";
 
         $disabled = false;
         $restricted = $row["Restricted"];
