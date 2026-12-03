@@ -53,12 +53,12 @@
                 <h1>Library Checkout</h1>
                 <nav>
                     <ul>
-                        <a href="#"><li class="nav">Home</li></a>
-                        <a href="#"><li class="nav">About</li></a>
-                        <a href="catalog.php"><li class="nav">Catalog</li></a>
-                        <a href="#"><li class="nav">Account</li></a>
-                        <a href="logout.php"><li class="nav">Log Out</li></a>
-                    </ul>
+                    <a href="#"><li class="nav">Home</li></a>
+                    <a href="about.php"><li class="nav">About</li></a>
+                    <a href="catalog.php"><li class="nav">Catalog</li></a>
+                    <a href="account.php"><li class="nav">Account</li></a>
+                    <a href="logout.php"><li class="nav">Log Out</li></a>
+                </ul>
                 </nav>
             </header>
             <main class="checkout-body">
