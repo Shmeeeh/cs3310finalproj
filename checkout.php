@@ -26,7 +26,8 @@
         foreach($_SESSION["order"] as $book) {
             $title = $book["Name"];
             $author = $book["Author"];
-            $cover = "bookImages/dracula.jpeg";
+            $id = $book["BookID"];
+            $cover = "bookImages/".$id.".jpeg";
             $date = $book["Date"];
             echo "<div class='book'>
                 <img src='$cover' alt='Cover of $title by $author'>
