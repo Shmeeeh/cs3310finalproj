@@ -27,7 +27,7 @@
             $title = $book["Name"];
             $author = $book["Author"];
             $cover = "bookImages/dracula.jpeg";
-            $date = $book["Date"];
+            $date = substr($book["Date"], 0, 4);
             echo "<div class='book'>
                 <img src='$cover' alt='Cover of $title by $author'>
                 <h3>$title</h3>

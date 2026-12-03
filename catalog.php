@@ -20,8 +20,18 @@
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
             $search_title = "%" . $_POST["title"] . "%";
             $search_author = "%" . $_POST["author"] . "%";
-            $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ?");
-            $stmt->bind_param("ss", $search_title, $search_author);
+            
+            if ($_POST["order"] !== "none") {
+                $order = $_POST["order"];
+                $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ? ORDER BY ?");
+                $stmt->bind_param("sss", $search_title, $search_author, $order);
+            }
+            else {
+                $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ?");
+                $stmt->bind_param("ss", $search_title, $search_author);
+            }
+
+            
             $stmt->execute();
             $res = $stmt->get_result();
             $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
@@ -48,7 +58,7 @@
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
         $id = $row["BookID"];
-        $cover = "bookImages/dracula.jpeg";
+        $cover = "bookImages/$id.jpeg";
 
         $disabled = false;
         $restricted = $row["Restricted"];
@@ -118,6 +128,16 @@
                 <div class="search-div">
                     <label for="search-author">Author:</label>
                     <input name="author" type="text" id="search-author">
+                </div>
+                <div class=>
+                    <label for="order">Order By:</label>
+                    <select id="order">
+                        <option value="none" selected>None</option>
+                        <option value="Name">Title</option>
+                        <option value="Author">Author</option>
+                        <option value="Date">Date</option>
+                        <option value="Genre">Genre</option>
+                    </select>
                 </div>
                 <button type="submit" name="submit" value="search" id="search-button">Search</button>
                 <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
