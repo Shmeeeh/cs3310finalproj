@@ -24,9 +24,10 @@
     //This fills the summary grid with the books ordered
     function createSummary() {
         foreach($_SESSION["order"] as $book) {
+            $id = $book["BookID"];
             $title = $book["Name"];
             $author = $book["Author"];
-            $cover = "bookImages/dracula.jpeg";
+            $cover = "bookImages/$id.jpeg";
             $date = substr($book["Date"], 0, 4);
             echo "<div class='book'>
                 <img src='$cover' alt='Cover of $title by $author'>

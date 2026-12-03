@@ -1,6 +1,10 @@
 <?php 
     session_start();
 
+    // if (!isset($_SESSION["login"])) {
+    //     header("location: index.php");
+    // }
+
     include("database_info.inc");
     $conn = mysqli_connect($server, $username, $password, $database);
     if (!$conn) {
@@ -20,18 +24,12 @@
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
             $search_title = "%" . $_POST["title"] . "%";
             $search_author = "%" . $_POST["author"] . "%";
-            
-            if ($_POST["order"] !== "none") {
-                $order = $_POST["order"];
-                $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ? ORDER BY ?");
-                $stmt->bind_param("sss", $search_title, $search_author, $order);
+            $order = $_POST["order"];
+            if ($_POST["order"] === "none") {
+                $order = "BookID";
             }
-            else {
-                $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ?");
-                $stmt->bind_param("ss", $search_title, $search_author);
-            }
-
-            
+            $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ? ORDER BY $order;");
+            $stmt->bind_param("ss", $search_title, $search_author);
             $stmt->execute();
             $res = $stmt->get_result();
             $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
@@ -39,7 +37,7 @@
     }
     else {
         //Don't need to bind since there's no user input
-        $sql = "SELECT * FROM BookView;";
+        $sql = "SELECT * FROM BookView ORDER BY Date;";
         $res = mysqli_query($conn, $sql);
         $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
     }
@@ -58,7 +56,7 @@
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
         $id = $row["BookID"];
-        $cover = "bookImages/dracula.jpeg";
+        $cover = "bookImages/$id.jpeg";
 
         $disabled = false;
         $restricted = $row["Restricted"];
@@ -129,9 +127,9 @@
                     <label for="search-author">Author:</label>
                     <input name="author" type="text" id="search-author">
                 </div>
-                <div class=>
+                <div>
                     <label for="order">Order By:</label>
-                    <select id="order">
+                    <select id="order" name="order">
                         <option value="none" selected>None</option>
                         <option value="Name">Title</option>
                         <option value="Author">Author</option>

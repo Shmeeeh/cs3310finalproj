@@ -70,15 +70,16 @@ p {
 
 .search-div {
     width: 45%;
-    font-size: 18px;
-    font-weight: bold;
+    
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.search-div label {
+#search-form label {
     margin: 4px;
+    font-size: 18px;
+    font-weight: bold;
 }
 
 #search-button {
