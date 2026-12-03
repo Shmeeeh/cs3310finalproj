@@ -3,7 +3,11 @@
 
     // if (!isset($_SESSION["login"])) {
     //     header("location: index.php");
+    //     exit;
     // }
+
+    $outstanding = $_SESSION["account"]["Outstanding"];
+    $fines = $_SESSION["account"]["Fines"];
 
     include("database_info.inc");
     $conn = mysqli_connect($server, $username, $password, $database);
