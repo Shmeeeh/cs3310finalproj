@@ -67,21 +67,26 @@
         echo "<div class='book'>
         <img src='$cover' alt='Cover of $title by $author'>
         <h3>$title</h3>
-        <p>$author, $date</p>
-        <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
-        if ($disabled || $restricted || $unavailable) {
-            echo "disabled";
+        <p>$author, $date</p>";
+
+        if (isset($_SESSION["login"])) {
+            echo "
+            <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
+            if ($disabled || $restricted || $unavailable) {
+                echo "disabled";
+            }
+            if ($restricted) {
+                echo ">Restricted";
+            }
+            elseif ($unavailable) {
+                echo ">Unavailable";
+            }
+            else {
+                echo ">Add";
+            }
+            echo "</button>";
         }
-        if ($restricted) {
-            echo ">Restricted";
-        }
-        elseif ($unavailable) {
-            echo ">Unavailable";
-        }
-        else {
-            echo ">Add";
-        }
-        echo "</button></div>";
+        echo "</div>";
     }
 ?>
 
