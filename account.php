@@ -40,7 +40,7 @@
             </nav>
         </header>
         <main>
-            <h2>Welcome, <b><?=$_SESSION["name"]?></b>!</p>
+            <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</p>
         </main>
         <footer>
             <p>© 2026 Maple Leaf Library</a></p>

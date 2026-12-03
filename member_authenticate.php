@@ -37,7 +37,7 @@
 
     if ($res) {
         $_SESSION['login'] = TRUE;
-        $_SESSION['name'] = $member['Name'];
+        $_SESSION['account'] = $member;
         header('Location: account.php');
     }
     else {
