@@ -23,7 +23,7 @@
             </nav>
         </header>
 <h2>About Us</h2>
-<h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Street Library has a vast collection of hand-picked books to choose from.
+<h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
 We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,
 you can also obtain books from our other associate libraries using the InterLibrary Loan feature.
         <br>
