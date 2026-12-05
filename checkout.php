@@ -1,24 +1,16 @@
 <?php
     session_start();
-    $error = "Submission failed. Please try again";
-    $invalid_e = "Unfortunately, you did not enter a valid email address. Please try again with a valid email.";
-    $invalde_n = "You did not enter a valid name. Please enter your name again.";
-    $invalid = false;
+
+    if (!isset($_SESSION["login"])) {
+        header("Location: login.php");
+        exit;
+    }
+
     $due = date("l\, F jS\, Y", strtotime("+ 2 weeks"));
 
-    //These make it so the information is saved on this page on refresh, but resets when you go back to index.php
-    //Not sure if this is the best way to do this but it appears to work
     if(isset($_SESSION["cart"])) {
         $_SESSION["order"] = $_SESSION["cart"];
         unset($_SESSION["cart"]);
-    }
-    if (isset($_SESSION["first"]) && isset($_SESSION["last"]) && isset($_SESSION["email"])) {
-        $_SESSION["contact"]["first"] = $_SESSION["first"];
-        $_SESSION["contact"]["last"] = $_SESSION["last"];
-        $_SESSION["contact"]["email"] = $_SESSION["email"];
-        unset($_SESSION["first"]);
-        unset($_SESSION["last"]);
-        unset($_SESSION["email"]);
     }
 
     //This fills the summary grid with the books ordered
@@ -28,7 +20,7 @@
             $title = $book["Name"];
             $author = $book["Author"];
             $cover = "bookImages/$id.jpeg";
-            $date = $book["Date"];
+            $date = substr($book["Date"], 0, 4);
             echo "<div class='book'>
                 <img src='$cover' alt='Cover of $title by $author'>
                 <h3>$title</h3>
@@ -64,32 +56,20 @@
             <main class="checkout-body">
                 <div class="message">
                     <?php 
-                        $first = htmlspecialchars($_SESSION["contact"]["first"]);
-                        $last = htmlspecialchars($_SESSION["contact"]["last"]);
-                        $email = htmlspecialchars($_SESSION["contact"]["email"]);
+                        $name = $_SESSION["account"]["Name"];
+                        $email = $_SESSION["account"]["Email"];
 
-                        //Form should prevent user from entering invalid data, but it checks again here to be safe
-                        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                            echo "<p>$invalid_e</p>";
-                            $invalid = true;
-                        }
-                        elseif (strlen($first) === 0 || strlen($last) === 0) {
-                            echo "<p>$invalid_n</p>";
-                            $invalid = true;
-                        }
-                        else {
-                            echo "<p>Hi $first,</p>
-                            <p>Thank you for checking out with our library. You will receive an email confirming your book order to <u>$email.</u>
-                            Please make sure to return your book(s) on or before <b>$due</b>.</p> 
-                            <p>Late returns will be subject to fines. If you have any questions, visit our front desk or contact us at <u>ourlibrary@email.com</u></p>";
-                        }
+                        echo "<p>Hi $name,</p>
+                        <p>Thank you for checking out with our library. You will receive an email confirming your book order to <u>$email.</u>
+                        Please make sure to return your book(s) on or before <b>$due</b>.</p> 
+                        <p>Late returns will be subject to fines. If you have any questions, visit our front desk or contact us at <u>ourlibrary@email.com</u></p>";
                     ?>
                     <p>Click <a href="catalog.php">here</a> to return to the catalog!</p>
                 </div>
                 <div class="summary"> 
                     <h2>Order Summary:</h2>
                     <div class="summary-grid">
-                        <?php if (!$invalid) {
+                        <?php if (count($_SESSION["order"]) > 0) {
                             createSummary();
                         }
                         else {

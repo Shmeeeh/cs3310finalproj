@@ -69,8 +69,7 @@ p {
 }
 
 .search-div {
-    width: 45%;
-    
+    width: 25%;
     display: flex;
     justify-content: center;
     align-items: center;

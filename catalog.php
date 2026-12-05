@@ -9,23 +9,21 @@
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($_POST["submit"] === "submit") {
-            $_SESSION["first"] = $_POST["first"] ?? "";
-            $_SESSION["last"] = $_POST["last"] ?? "";
-            $_SESSION["email"] = $_POST["email"] ?? "";
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
-
             header("Location: checkout.php");
         }
         elseif ($_POST["submit"] === "search") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
             $search_title = "%" . $_POST["title"] . "%";
             $search_author = "%" . $_POST["author"] . "%";
+            $search_genre = "%" . $_POST["genre"] . "%";
+
             $order = $_POST["order"];
             if ($_POST["order"] === "none") {
                 $order = "BookID";
             }
-            $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ? ORDER BY $order;");
-            $stmt->bind_param("ss", $search_title, $search_author);
+            $stmt = $conn->prepare("SELECT * FROM BookView WHERE Name LIKE ? AND Author LIKE ? AND Genre LIKE ? ORDER BY $order;");
+            $stmt->bind_param("sss", $search_title, $search_author, $search_genre);
             $stmt->execute();
             $res = $stmt->get_result();
             $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
@@ -58,6 +56,9 @@
         $restricted = $row["Restricted"];
         $unavailable = ($row["Available"] < 1);
 
+        $max = 5 - $_SESSION["account"]["Outstanding"];
+        $fines = $_SESSION["account"]["Fines"];
+
         if (isset($_SESSION["cart"])) {
             foreach ($_SESSION["cart"] as $cartItem) {
                 if ($cartItem["BookID"] === $id) {
@@ -65,7 +66,7 @@
                     break;
                 }
             }
-            $disabled = $disabled || count($_SESSION["cart"]) >= 5;
+            $disabled = $disabled || count($_SESSION["cart"]) >= $max;
         }
 
         echo "<div class='book'>
@@ -73,7 +74,7 @@
         <h3>$title</h3>
         <p>$author, $date</p>";
 
-        if (isset($_SESSION["login"])) {
+        if (isset($_SESSION["login"]) && $fines <= 0 && $max > 0) {
             echo "
             <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
             if ($disabled || $restricted || $unavailable) {
@@ -122,23 +123,26 @@
             <form method="post" autocomplete="off" id="search-form">
                 <div class="search-div">
                     <label for="search-title">Title:</label>
-                    <input name="title" type="text" id="search-title">
+                    <input name="title" type="text" id="search-title" value=<?=$_POST["title"]?>>
                 </div>
                 <div class="search-div">
                     <label for="search-author">Author:</label>
-                    <input name="author" type="text" id="search-author">
+                    <input name="author" type="text" id="search-author" value=<?=$_POST["author"]?>>
                 </div>
-                <div>
+                <div class="search-div">
+                    <label for="search-genre">Genre:</label>
+                    <input name="genre" type="text" id="search-genre" value=<?=$_POST["genre"]?>>
+                </div>
+                <div class="search-div">
                     <label for="order">Order By:</label>
                     <select id="order" name="order">
                         <option value="none" selected>None</option>
                         <option value="Name">Title</option>
                         <option value="Author">Author</option>
                         <option value="Date">Date</option>
-                        <option value="Genre">Genre</option>
                     </select>
+                    <button type="submit" name="submit" value="search" id="search-button">Search</button>
                 </div>
-                <button type="submit" name="submit" value="search" id="search-button">Search</button>
                 <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
             </form>
             <form method="post" autocomplete="off" id="submit-form">
@@ -151,18 +155,6 @@
                 <div class="checkout-column">
                     <div class="contact">
                         <h2>Contact</h2>
-                        <div class="input">
-                            <label for="first">First Name:</label>
-                            <input type="text" id="first" name="first" required>
-                        </div>
-                        <div class="input">
-                            <label for="last">Last Name:</label>
-                            <input type="text" id="last" name="last" required>
-                        </div>
-                        <div class="input">
-                            <label for="email">Email:</label>
-                            <input type="email" id="email" name="email" required>
-                        </div> 
                     </div>
                     <div class="cart">
                         <h2>Cart</h2>
