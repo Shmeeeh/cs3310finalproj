@@ -13,6 +13,9 @@
     $msg = "<p>To check out books online, please <a href='login.php'>log in</a> to your account!</p><br>
     <p>If you don't have an account, you can register in person at our front desk.</p>";
 
+    //prevent errors when called later when not logged in
+    $current = [];
+
     //getting member's currently checked out books
     if (isset($_SESSION["login"])) {
         $stmt = $conn->prepare("SELECT * FROM CurrentBooks where MemberId = ?");
