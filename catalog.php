@@ -36,6 +36,12 @@
         }
     }
 
+    if (!isset($_POST["submit"])) {
+        $_POST["title"] = "";
+        $_POST["author"] = "";
+        $_POST["genre"] = "";
+    }
+
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($_POST["submit"] === "submit") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
