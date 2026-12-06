@@ -54,6 +54,6 @@
     }
     else {
         $_SESSION["error"] = "Invalid credentials, please try again.";
-        header('Location: login.php');
+        header('Location: index.php');
     }
 ?>

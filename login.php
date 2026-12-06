@@ -16,14 +16,12 @@
     <head>
         <title>Login</title>
     </head>
-
     <body>
         <section>
-            <h1>Login</h1>
-        <?=$errormsg;?>
+        <h1>Login</h1>
+            <?=$errormsg?>
         <hr>
         <fieldset>
-            <h2>member login temporary</h2>
         <form method="post" action="authenticate.php">
             <label for="email">Email:</label>
             <input name="email" id="email" type="text" class="text-input" required autocomplete="off"></input>
