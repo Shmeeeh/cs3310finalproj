@@ -31,7 +31,7 @@
             <h1>Account</h1>
             <nav>
                 <ul>
-                    <a href="index.html"><li class="nav">Home</li></a>
+                    <a href="index.php"><li class="nav">Home</li></a>
                     <a href="about.php"><li class="nav">About</li></a>
                     <a href="catalog.php"><li class="nav">Catalog</li></a>
                     <a href="account.php"><li class="nav">Account</li></a>
