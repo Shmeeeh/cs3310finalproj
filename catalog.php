@@ -143,7 +143,8 @@
 <html>
     <head>
         <title>Library Catalog</title>
-        <link rel="stylesheet" href="catalog_style.css">
+        <link rel="stylesheet" href="styles/style.css">
+        <link rel="stylesheet" href="styles/catalog_style.css">
         <script src="catalog_script.js" defer></script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="preconnect" href="https://fonts.googleapis.com">

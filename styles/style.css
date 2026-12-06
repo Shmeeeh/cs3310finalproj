@@ -1,0 +1,105 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: #E0E0E0;
+}
+
+header, footer {
+    text-align: center;
+    background-color: #282C80;
+    color: white;
+}
+
+footer {
+    padding: 20px;
+}
+
+.nav {
+    display: inline-block;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 20px 60px;
+}
+
+.nav:hover {
+    background-color: #242568;
+    text-decoration: underline;
+}
+
+h1 {
+    font-family: "Libre Caslon Condensed";
+    font-size: 40px;
+    padding-top: 20px;
+}
+
+p, h3, label, li {
+    font-family: "Lato";
+}
+
+h2, h4, button {
+    font-family: "Roboto Slab";
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    font-size: 18px;
+}
+
+h2 {
+    font-size: 26px;
+    margin: 12px;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+button {
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 17px;
+}
+
+button:hover {
+    background-color: #F2F2F2;
+}
+
+.blue {
+    background-color: #282C80;
+    color: white;
+}
+
+.blue:hover {
+    background-color: #242568;
+}
+
+.blue:disabled {
+    background-color: #282C80;
+    opacity: 50%;
+}
+
+footer p {
+    font-size: 18px;
+}
+
+input {
+    height: 30px;
+    border: solid gray 1px;
+    border-radius: 8px;
+    padding: 2px;
+    margin-left: auto;
+}
+
+.book img, .summary-grid img {
+    max-height: 20vh;
+    margin: 15px;
+}

@@ -1,57 +1,3 @@
-* {
-    padding: 0;
-    margin: 0;
-}
-
-body {
-    background-color: #E0E0E0;
-}
-
-header, footer {
-    text-align: center;
-    background-color: #282C80;
-    color: white;
-}
-
-footer {
-    padding: 20px;
-}
-
-.nav {
-    display: inline-block;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    padding: 20px 60px;
-}
-
-.nav:hover {
-    background-color: #242568;
-    text-decoration: underline;
-}
-
-h1 {
-    font-family: "Libre Caslon Condensed";
-    font-size: 40px;
-    padding-top: 20px;
-}
-
-p, h3, label, li {
-    font-family: "Lato";
-}
-
-h2, h4, button {
-    font-family: "Roboto Slab";
-}
-
-h3 {
-    font-size: 20px;
-}
-
-p {
-    font-size: 18px;
-}
-
 #search-form {
     display: flex;
     width: 80%;
@@ -136,12 +82,6 @@ select {
     opacity: 60%;
 }
 
-img {
-    max-height: 20vh;
-    margin: 15px;
-}
-
-
 /* Buttons were overlapping with cart on smaller screen sizes
 I believe I fixed it but should double check if this ends up 
 being part of the project */
@@ -161,15 +101,6 @@ being part of the project */
     overflow-y: auto;
 }
 
-h2 {
-    font-size: 26px;
-    margin: 12px;
-}
-
-h4 {
-    font-size: 18px;
-}
-
 .cart-message {
     width: 70%;
     align-self: center;
@@ -180,14 +111,6 @@ h4 {
     flex-flow: row nowrap;
     margin: 20px;
     font-size: 18px;
-}
-
-input {
-    height: 30px;
-    border: solid gray 1px;
-    border-radius: 8px;
-    padding: 2px;
-    margin-left: auto;
 }
 
 h4 {
@@ -213,104 +136,13 @@ h4 {
     font-size: 20px;
 }
 
-button {
-    padding: 20px;
-    border: none;
-    border-radius: 5px;
-    background-color: white;
-    font-size: 17px;
-}
-
-button:hover {
-    background-color: #F2F2F2;
-}
-
 #submit {
     margin: 12px;
 }
 
-.blue {
-    background-color: #282C80;
-    color: white;
-}
-
-.blue:hover {
-    background-color: #242568;
-}
-
-.blue:disabled {
-    background-color: #282C80;
-    opacity: 50%;
-}
-
-
 .cart-item button {
     padding: 8px 12px;
     margin-left: auto;
-}
-
-.checkout-page {
-    min-height: 100vh;
-    box-sizing: border-box;
-    display: flex;
-    flex-flow: column nowrap;
-    
-}
-
-.checkout-body {
-    background-color: white;
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-evenly;
-    align-items: center;
-    flex-grow: 1;
-}
-
-.message {
-    width: 35%
-}
-
-.message p {
-    margin: 16px;
-    font-size: 22px;
-}
-
-.summary {
-    width: 40%;
-    text-align: center;
-    display: flex;
-    flex-flow: column nowrap;
-    place-items: center center;
-    font-size: 22px;
-}
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto;
-    gap: 20px;
-    place-items: center center;
-}
-
-.summary h2 {
-    font-size: 30px;
-    padding: 12px;
-}
-
-.summary ul {
-    width: 60%;
-}
-
-.summary li {
-    margin: 10px;
-}
-
-footer p {
-    font-size: 18px;
-}
-
-footer a {
-    color: white;
 }
 
 @media (max-width: 720px) {
@@ -328,18 +160,6 @@ footer a {
         width: 100%;
         padding: 0;
     }
-
-    .checkout-body {
-        flex-flow: column nowrap;
-    }
-
-    .message, .summary {
-        width: 100%;
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr 1fr;
-    }
 }
 
 @media (max-width: 840px) {
@@ -356,13 +176,5 @@ footer a {
     .checkout-column {
         width: 100%;
         padding: 0;
-    }
-
-    .checkout-body {
-        flex-flow: column nowrap;
-    }
-
-    .message, .summary {
-        width: 80%;
     }
 }
