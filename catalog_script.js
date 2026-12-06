@@ -6,9 +6,12 @@ const submit = document.getElementById("submit");
 const form = document.getElementById("submit-form");
 
 const search_form = document.getElementById("search-form");
+const search_clear = document.getElementById("search-clear");
 const search_cart_data = document.getElementById("search-cart-data");
 const cart_data = document.getElementById("cart-data");
 let cart = JSON.parse(cart_data.getAttribute("data-id"));
+
+const max = document.getElementById("max").getAttribute("data-id");
 
 function check_restricted(book) {
     if (book["Restricted"] === 1 || book["Available"] < 1) {
@@ -32,10 +35,10 @@ function create_cart() {
         const button = document.getElementById("remove-" + ii);
         button.addEventListener("click", () => {
             cart.splice(ii, 1);
-            if (cart.length === 4) {
+            if (cart.length === max - 1) {
                 let cart_ids = [];
                 for (let jj = 0; jj < cart.length; jj++) {
-                    cart_ids.push(cart[jj]["BookID"]);
+                    cart_ids.push(parseInt(cart[jj]["BookID"]));
                 }
 
                 for (let jj = 0; jj < book_array.length; jj++) {
@@ -43,7 +46,6 @@ function create_cart() {
                     if (!cart_ids.includes(book_array[jj]["BookID"]) && !(check_restricted(book_array[jj]))) {
                         button.disabled = false;
                     }
-                    
                 }  
             }
             create_cart();
@@ -59,7 +61,7 @@ function create_cart() {
 function add_to_cart(book) {
     cart.push(book);
     create_cart()
-    if (cart.length >= 5) {
+    if (cart.length >= max) {
         for (let ii = 0; ii < book_array.length; ii++) {
             const button = document.getElementById("add-" + book_array[ii]["BookID"]);
             button.disabled = true;
@@ -69,14 +71,16 @@ function add_to_cart(book) {
 
 for (let ii = 0; ii < book_array.length; ii++) {
     const button = document.getElementById("add-" + book_array[ii]["BookID"]);
-    button.addEventListener("click", () => {
-        console.log("button pressed");
-        if (cart.length < 5) {
-            button.disabled = true;
-            add_to_cart(book_array[ii]);
-        }
-        submit.disabled = false;
-    })
+    if (button !== null) {
+        button.addEventListener("click", () => {
+            console.log("button pressed");
+            if (cart.length < max) {
+                button.disabled = true;
+                add_to_cart(book_array[ii]);
+            }
+            submit.disabled = false;
+        })
+    }
 }
 
 remove_all.addEventListener("click", () => {
@@ -100,6 +104,13 @@ form.addEventListener("submit", () => {
 search_form.addEventListener("submit", () => {
     const jsonCart = JSON.stringify(cart);
     search_cart_data.value = jsonCart;
+});
+
+search_clear.addEventListener("click", () => {
+    document.getElementById("search-title").value = "";
+    document.getElementById("search-author").value = "";
+    document.getElementById("search-genre").value = "";
+    document.getElementById("none").selected = true;
 });
 
 document.addEventListener("DOMContentLoaded", () => {

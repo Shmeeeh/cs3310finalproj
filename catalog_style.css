@@ -81,7 +81,7 @@ p {
     font-weight: bold;
 }
 
-#search-button {
+#search-form button {
     padding: 12px;
 }
 
@@ -151,14 +151,15 @@ being part of the project */
 
 h2 {
     font-size: 26px;
+    margin: 12px;
 }
 
 h4 {
     font-size: 18px;
 }
 
-.contact {
-    width: 90%;
+.cart-message {
+    width: 70%;
     align-self: center;
 }
 
@@ -214,19 +215,23 @@ button:hover {
 }
 
 #submit {
-    background-color: #282C80;
-    color: white;
     margin: 12px;
 }
 
-#submit:hover {
+.blue {
+    background-color: #282C80;
+    color: white;
+}
+
+.blue:hover {
     background-color: #242568;
 }
 
-#submit:disabled {
+.blue:disabled {
     background-color: #282C80;
     opacity: 50%;
 }
+
 
 .cart-item button {
     padding: 8px 12px;

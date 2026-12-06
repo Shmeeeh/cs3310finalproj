@@ -7,6 +7,32 @@
         die("Connection failed: " . mysqli_connect_error());
     }
 
+    $msg = "<p>To check out books online, please <a href='login.php'>log in</a> to your account!</p><br>
+    <p>If you don't have an account, you can register in person at our front desk.</p>";
+
+    //getting member's currently checked out books
+    if (isset($_SESSION["login"])) {
+        $stmt = $conn->prepare("SELECT * FROM CurrentBooks where MemberId = ?");
+        $stmt->bind_param("i", $_SESSION["account"]["MemberID"]);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $current = mysqli_fetch_all($res, MYSQLI_ASSOC);
+
+        $outstanding = $_SESSION["account"]["Outstanding"];
+        $max = 5 - $_SESSION["account"]["Outstanding"];
+        $fines = $_SESSION["account"]["Fines"];
+
+        if ($max > 0) {
+            $msg = "<p>You currently have $outstanding books checked out. This means you can check out a maximum of $max more book(s).</p>";
+        }
+        if ($max === 0) {
+            $msg = "<p>You currently have the maximum number of books checked out. Please return your books to check out more.";
+        }
+        if ($fines > 0) {
+            $msg = "<p>You currently owe a fine of $$fines. To check out books, you must pay the fine in full.</p>";
+        }
+    }
+
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($_POST["submit"] === "submit") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
@@ -44,7 +70,7 @@
     mysqli_close($conn);
     
 
-    //This function creates a <div> with information at a given index in a book array
+    //This function creates a <div> with information for a given book row
     function createBookInfo($row) {
         $title = $row["Name"];
         $author = $row["Author"];
@@ -56,9 +82,6 @@
         $restricted = $row["Restricted"];
         $unavailable = ($row["Available"] < 1);
 
-        $max = 5 - $_SESSION["account"]["Outstanding"];
-        $fines = $_SESSION["account"]["Fines"];
-
         if (isset($_SESSION["cart"])) {
             foreach ($_SESSION["cart"] as $cartItem) {
                 if ($cartItem["BookID"] === $id) {
@@ -66,7 +89,7 @@
                     break;
                 }
             }
-            $disabled = $disabled || count($_SESSION["cart"]) >= $max;
+            $disabled = $disabled || count($_SESSION["cart"]) >= 5 - $_SESSION["account"]["Outstanding"];
         }
 
         echo "<div class='book'>
@@ -74,7 +97,7 @@
         <h3>$title</h3>
         <p>$author, $date</p>";
 
-        if (isset($_SESSION["login"]) && $fines <= 0 && $max > 0) {
+        if (isset($_SESSION["login"]) && ($_SESSION["account"]["Fines"] <= 0) && (5 - $_SESSION["account"]["Outstanding"] > 0)) {
             echo "
             <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
             if ($disabled || $restricted || $unavailable) {
@@ -136,12 +159,13 @@
                 <div class="search-div">
                     <label for="order">Order By:</label>
                     <select id="order" name="order">
-                        <option value="none" selected>None</option>
+                        <option value="none" selected id="none">None</option>
                         <option value="Name">Title</option>
                         <option value="Author">Author</option>
                         <option value="Date">Date</option>
                     </select>
-                    <button type="submit" name="submit" value="search" id="search-button">Search</button>
+                    <button type="button" name="clear" id="search-clear">Clear</button>
+                    <button type="submit" name="submit" value="search" id="search-button" class="blue">Search</button>
                 </div>
                 <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
             </form>
@@ -153,19 +177,27 @@
                     ?>
                 </div>
                 <div class="checkout-column">
-                    <div class="contact">
-                        <h2>Contact</h2>
+                    <div hidden id="max" data-id='<?=5 - $_SESSION["account"]["Outstanding"]?>'></div>
+                    <div class="cart-message">
+                        <h2><?=$_SESSION["account"]["Name"]?>'s Books</h2>
+                        <ul>
+                            <?php foreach($current as $row) {
+                                $title = $row["BookName"];
+                                $author = $row["Author"];
+                                echo "<li>$title by $author</li>";
+                            }?>
+                        </ul>
+                        <?=$msg?>
                     </div>
                     <div class="cart">
                         <h2>Cart</h2>
-                        <h4><i>(Maximum of 5)</i></h4>
                         <ul id="cart-list">
                         </ul>
                         <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>"?>
                     </div>
                     <div class="submit">
                         <button id="reset" name="reset" type="reset" formnovalidate>Remove All</button>
-                        <button name="submit" type="submit" id="submit" value="submit" 
+                        <button name="submit" type="submit" id="submit" value="submit" class="blue"
                         <?php if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
                             echo "disabled";
                         }
