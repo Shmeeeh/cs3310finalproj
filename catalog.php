@@ -74,7 +74,7 @@
     
 
     //This function creates a <div> with information for a given book row
-    function createBookInfo($row, $max, $fines) {
+    function createBookInfo($row, $max, $fines, $current) {
         $title = $row["Name"];
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
@@ -92,8 +92,17 @@
                     break;
                 }
             }
-            $disabled = $disabled || count($_SESSION["cart"]) >= $max;
+            
         }
+
+        foreach($current as $book) {
+            if ($book["BookID"] === (int) $id) {
+                $disabled = true;
+                break;
+            }
+        }
+
+        $disabled = $disabled || count($_SESSION["cart"]) >= $max;
 
         echo "<div class='book'>
         <img src='$cover' alt='Cover of $title by $author'>
@@ -160,22 +169,25 @@
                     <input name="genre" type="text" id="search-genre" value=<?=$_POST["genre"]?>>
                 </div>
                 <div class="search-div">
-                    <label for="order">Order By:</label>
-                    <select id="order" name="order">
-                        <option value="none" selected id="none">None</option>
-                        <option value="Name">Title</option>
-                        <option value="Author">Author</option>
-                        <option value="Date">Date</option>
-                    </select>
-                    <button type="button" name="clear" id="search-clear">Clear</button>
-                    <button type="submit" name="submit" value="search" id="search-button" class="blue">Search</button>
+                    <div>
+                        <label for="order">Order By:</label>
+                        <select id="order" name="order">
+                            <option value="none" selected id="none">None</option>
+                            <option value="Name">Title</option>
+                            <option value="Author">Author</option>
+                            <option value="Date">Date</option>
+                        </select>
+                    </div>
+                        <button type="button" name="clear" id="search-clear">Clear</button>
+                        <button type="submit" name="submit" value="search" id="search-button" class="blue">Search</button>
                 </div>
                 <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
+                <input type="hidden" id="search-current-data" name="current" data-id="<?= htmlspecialchars(json_encode($current)); ?>">
             </form>
             <form method="post" autocomplete="off" id="submit-form">
                 <div class="book-grid" data-id="<?= htmlspecialchars(json_encode($books)); ?>" id="books">
                     <?php foreach($books as $row) {
-                        createBookInfo($row, $max, $fines);
+                        createBookInfo($row, $max, $fines, $current);
                     }
                     ?>
                 </div>

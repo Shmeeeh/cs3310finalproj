@@ -54,11 +54,12 @@ p {
 
 #search-form {
     display: flex;
-    width: 68%;
+    width: 80%;
     flex-flow: row nowrap;
     align-items: center;
     justify-content: space-between;
     margin: 10px;
+    box-sizing: border-box;
 }
 
 #search-form input {
@@ -66,12 +67,14 @@ p {
     display: flex;
     flex-flow: row nowrap;
     margin-left: 2px;
+    min-width: 0;
 }
 
 .search-div {
     width: 25%;
+    min-width: 0;
     display: flex;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
 }
 
@@ -83,6 +86,15 @@ p {
 
 #search-form button {
     padding: 12px;
+    margin: 5px;
+}
+
+select {
+    background: white;
+    border: solid gray 1px;
+    border-radius: 8px;
+    padding: 2px;
+    margin: 4px;
 }
 
 #submit-form {
@@ -172,7 +184,6 @@ h4 {
 
 input {
     height: 30px;
-    width: 60%;
     border: solid gray 1px;
     border-radius: 8px;
     padding: 2px;

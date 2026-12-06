@@ -11,12 +11,21 @@ const search_cart_data = document.getElementById("search-cart-data");
 const cart_data = document.getElementById("cart-data");
 let cart = JSON.parse(cart_data.getAttribute("data-id"));
 
+const current_data = document.getElementById("search-current-data");
+const current = JSON.parse(current_data.getAttribute("data-id"));
+
 const max = document.getElementById("max").getAttribute("data-id");
 
 function check_restricted(book) {
     if (book["Restricted"] === 1 || book["Available"] < 1) {
         return true;
     }
+    for (let ii = 0; ii < current.length; ii++) {
+        if (current[ii]["BookID"] === parseInt(book["BookID"])) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function create_cart() {
@@ -89,10 +98,11 @@ remove_all.addEventListener("click", () => {
     submit.disabled = true;
     for (let ii = 0; ii < book_array.length; ii++) {
         const button = document.getElementById("add-" + book_array[ii]["BookID"]);
-        console.log(book_array[ii]["Name"] + book_array[ii]["Restricted"])
         if (!check_restricted(book_array[ii])) {
             button.disabled = false;
         }
+
+
     }  
 });
 
