@@ -7,6 +7,9 @@
         die("Connection failed: " . mysqli_connect_error());
     }
 
+    $max = 5;
+    $fines = 0;
+
     $msg = "<p>To check out books online, please <a href='login.php'>log in</a> to your account!</p><br>
     <p>If you don't have an account, you can register in person at our front desk.</p>";
 
@@ -36,7 +39,7 @@
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($_POST["submit"] === "submit") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
-            header("Location: checkout.php");
+            header("Location: insert_transaction.php");
         }
         elseif ($_POST["submit"] === "search") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
@@ -71,7 +74,7 @@
     
 
     //This function creates a <div> with information for a given book row
-    function createBookInfo($row) {
+    function createBookInfo($row, $max, $fines) {
         $title = $row["Name"];
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
@@ -89,7 +92,7 @@
                     break;
                 }
             }
-            $disabled = $disabled || count($_SESSION["cart"]) >= 5 - $_SESSION["account"]["Outstanding"];
+            $disabled = $disabled || count($_SESSION["cart"]) >= $max;
         }
 
         echo "<div class='book'>
@@ -97,7 +100,7 @@
         <h3>$title</h3>
         <p>$author, $date</p>";
 
-        if (isset($_SESSION["login"]) && ($_SESSION["account"]["Fines"] <= 0) && (5 - $_SESSION["account"]["Outstanding"] > 0)) {
+        if (isset($_SESSION["login"]) && ($fines <= 0) && ($max > 0)) {
             echo "
             <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
             if ($disabled || $restricted || $unavailable) {
@@ -172,7 +175,7 @@
             <form method="post" autocomplete="off" id="submit-form">
                 <div class="book-grid" data-id="<?= htmlspecialchars(json_encode($books)); ?>" id="books">
                     <?php foreach($books as $row) {
-                        createBookInfo($row);
+                        createBookInfo($row, $max, $fines);
                     }
                     ?>
                 </div>
