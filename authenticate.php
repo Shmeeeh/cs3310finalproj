@@ -44,7 +44,7 @@
     if ($account) {
         $_SESSION['login'] = TRUE;
         $_SESSION['account'] = $account;
-        if ($_POST["login"] === "Employee") {
+        if ($_POST["login"] === "employee") {
             $_SESSION['privilege'] = "Admin";
         }
         else {

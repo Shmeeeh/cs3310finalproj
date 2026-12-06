@@ -6,13 +6,12 @@
         exit;
     }
 
-    // basic databse setup
+    // basic database setup
     include("database_info.inc");
     $conn = mysqli_connect($server, $username, $password, $database);
     if (!$conn) {
         die("Connection failed: " . mysqli_connect_error());
     }
-    // mysqli_select_db($connect, $database);
 ?>
 
 <!DOCTYPE html>
@@ -41,7 +40,23 @@
         </header>
         <main>
             <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</p>
+            <?=$_SESSION["privilege"]?>
         </main>
+        <!-- This upcoming section should only show when session privilege == "Admin", free for now for debug purposes -->
+        <section>
+            <Form Method="post" Action="admin_page.php">
+                <!-- Should likely replace these with the Views, currently query is "SELECT * FROM (choice) -->
+                <select name="table" required>
+                    <Option>Book</Option>
+                    <Option>BookLog</Option>
+                    <Option>Employee</Option>
+                    <Option>Library</Option>
+                    <Option>Member</Option>
+                    <Option>Provider</Option>
+                </select>
+                <Input Type="submit" Name="submit" Value="Show result">
+            </Form>
+        </section>
         <footer>
             <p>© 2026 Maple Leaf Library</a></p>
         </footer>
