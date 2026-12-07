@@ -86,6 +86,10 @@
         $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
     }
 
+    $sql = "SELECT DISTINCT Genre FROM BookView;";
+    $res = mysqli_query($conn, $sql);
+    $genres = mysqli_fetch_all($res, MYSQLI_ASSOC);
+
     if (!isset($_SESSION["cart"])) {
         $_SESSION["cart"] = [];
     }
@@ -194,7 +198,12 @@
                 </div>
                 <div class="search-div">
                     <label for="search-genre">Genre:</label>
-                    <input name="genre" type="text" id="search-genre" value=<?=$_POST["genre"]?>>
+                    <input list="genres" name="genre" type="text" id="search-genre" value=<?=$_POST["genre"]?>>
+                    <datalist id="genres">
+                    <?php foreach ($genres as $genre) {
+                        $option = $genre["Genre"];
+                        echo "<option value=". "\"" . $option . "\"" . "></option>";
+                    }?>
                 </div>
                 <div class="search-div">
                     <div>
@@ -239,22 +248,27 @@
                         <?=$msg?>
                     </div>
                     <div class="cart">
-                        <h2>Cart</h2>
+                        <?php if (isset($_SESSION["login"])) {
+                        echo '<h2>Cart</h2>';
+                        }?>
                         <ul id="cart-list">
                         </ul>
                         <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
                     </div>
-                    <?php if (isset($_SESSION["login"])) {
-                        echo '
                     <div class="submit">
-                        <button id="reset" name="reset" type="reset" formnovalidate>Remove All</button>
-                        <button name="submit" type="submit" id="submit" value="submit" class="blue"';
-                        if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
-                            echo "disabled";
-                        }
-                        echo '>Check Out</button>';
-                    }?>
-                    </div>
+                        <button id="reset" name="reset" type="reset" formnovalidate
+                        <?php if (!isset($_SESSION["login"])) {
+                                echo "hidden";
+                            }?>>Remove All</button>
+                        <button name="submit" type="submit" id="submit" value="submit" class="blue"
+                        <?php if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
+                            echo "disabled ";
+                            }
+                            if (!isset($_SESSION["login"])) {
+                                echo "hidden";
+                            }
+                        ?>
+                      >Check Out</button></div>
                 </div>
             </form>
         <footer>
