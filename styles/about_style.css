@@ -1,0 +1,33 @@
+.content {
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+}
+.box {
+    display: grid;
+    margin: auto;
+	place-items: center;
+	width:80%;
+	border: solid #282C80 2px;
+    border-radius: 12px;
+    background-color: white;
+    padding: 30px;
+}
+
+.event {
+    margin: 16px 0;
+}
+
+h4 {
+    margin: 4px 0;
+	text-align: center;
+}
+
+h3 {
+    margin: 4px 0;
+	text-align: center;
+}
+
+button {
+    padding: 10px;
+}
