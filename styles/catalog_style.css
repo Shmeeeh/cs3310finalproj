@@ -1,6 +1,6 @@
 #search-form {
     display: flex;
-    width: 80%;
+    width: 70%;
     flex-flow: row nowrap;
     align-items: center;
     justify-content: space-between;

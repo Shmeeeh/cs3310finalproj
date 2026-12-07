@@ -104,6 +104,7 @@
         $date = substr($row["Date"], 0, 4);
         $id = $row["BookID"];
         $cover = "bookImages/$id.jpeg";
+        $genre = $row["Genre"];
 
         $disabled = false;
         $restricted = $row["Restricted"];
@@ -116,7 +117,6 @@
                     break;
                 }
             }
-            
         }
 
         foreach($current as $book) {
@@ -131,9 +131,10 @@
         echo "<div class='book'>
         <img src='$cover' alt='Cover of $title by $author'>
         <h3>$title</h3>
-        <p>$author, $date</p>";
+        <p>$author, $date</p>
+        <p><i>$genre</i></p>";
 
-        if (isset($_SESSION["login"]) && ($fines <= 0) && ($max > 0)) {
+        if (isset($_SESSION["login"]) && ($fines <= 0) && ($max > 0) && ($overdue <= 0)) {
             echo "
             <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
             if ($disabled || $restricted || $unavailable) {
@@ -221,12 +222,18 @@
                 <div class="checkout-column">
                     <div hidden id="max" data-id='<?=5 - $_SESSION["account"]["Outstanding"]?>'></div>
                     <div class="cart-message">
-                        <h2><?=$_SESSION["account"]["Name"]?>'s Books</h2>
+                        <h2><?php if (isset($_SESSION["login"])) {
+                            echo $_SESSION["account"]["Name"] . "'s Books";
+                        } else {
+                            echo "Checkout";
+                        } ?></h2>
                         <ul>
-                            <?php foreach($current as $row) {
+                            <?php if (isset($_SESSION["login"])) {
+                                foreach($current as $row) {
                                 $title = $row["BookName"];
                                 $author = $row["Author"];
                                 echo "<li>$title by $author</li>";
+                                }
                             }?>
                         </ul>
                         <?=$msg?>
@@ -237,13 +244,16 @@
                         </ul>
                         <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
                     </div>
+                    <?php if (isset($_SESSION["login"])) {
+                        echo '
                     <div class="submit">
                         <button id="reset" name="reset" type="reset" formnovalidate>Remove All</button>
-                        <button name="submit" type="submit" id="submit" value="submit" class="blue"
-                        <?php if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
+                        <button name="submit" type="submit" id="submit" value="submit" class="blue"';
+                        if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
                             echo "disabled";
                         }
-                        ?>>Check Out</button>
+                        echo '>Check Out</button>';
+                    }?>
                     </div>
                 </div>
             </form>

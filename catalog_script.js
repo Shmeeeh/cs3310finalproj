@@ -82,7 +82,6 @@ for (let ii = 0; ii < book_array.length; ii++) {
     const button = document.getElementById("add-" + book_array[ii]["BookID"]);
     if (button !== null) {
         button.addEventListener("click", () => {
-            console.log("button pressed");
             if (cart.length < max) {
                 button.disabled = true;
                 add_to_cart(book_array[ii]);
