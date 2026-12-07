@@ -17,7 +17,7 @@ const current = JSON.parse(current_data.getAttribute("data-id"));
 const max = document.getElementById("max").getAttribute("data-id");
 
 function check_restricted(book) {
-    if (book["Restricted"] === 1 || book["Available"] < 1) {
+    if (parseInt(book["Restricted"]) === 1 || parseInt(book["Available"]) < 1) {
         return true;
     }
     for (let ii = 0; ii < current.length; ii++) {

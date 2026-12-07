@@ -1,3 +1,7 @@
+<?php 
+    session_start();
+?>
+
 <!Doctype HTML>
 <html>
     <head>
@@ -20,8 +24,9 @@
                     <a href="about.php"><li class="nav">About</li></a>
                     <a href="catalog.php"><li class="nav">Catalog</li></a>
                     <a href="account.php"><li class="nav">Account</li></a>
-                    <?php if (isset($_SESSION["login"]))
+                    <?php if (isset($_SESSION["login"])) {
                         echo '<a href="logout.php"><li class="nav">Log Out</li></a>';
+                    }
                     ?>
                 </ul>
             </nav>

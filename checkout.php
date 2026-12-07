@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    if (!isset($_SESSION["login"])) {
+    if (!isset($_SESSION["login"]) || !isset($_SESSION["cart"])) {
         header("Location: login.php");
         exit;
     }
@@ -9,13 +9,18 @@
     $due = date("l\, F jS\, Y", strtotime("+ 2 weeks"));
 
     if(isset($_SESSION["cart"])) {
-        $_SESSION["order"] = $_SESSION["cart"];
+        $order = $_SESSION["cart"];
         unset($_SESSION["cart"]);
     }
 
+    if (isset($_SESSION["member"])) {
+        $member = $_SESSION["member"];
+        unset($_SESSION["member"]);
+    }
+
     //This fills the summary grid with the books ordered
-    function createSummary() {
-        foreach($_SESSION["order"] as $book) {
+    function createSummary($order) {
+        foreach($order as $book) {
             $id = $book["BookID"];
             $title = $book["Name"];
             $author = $book["Author"];
@@ -34,7 +39,7 @@
     <head>
         <title>Library Checkout</title>
         <link rel="stylesheet" href="styles/style.css">
-        <link rel="stylesheet" href="styles/catalog_style.css">
+        <link rel="stylesheet" href="styles/checkout_style.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,30 +60,38 @@
                 </nav>
             </header>
             <main class="checkout-body">
-                <div class="message">
+                <section class="message">
                     <?php 
-                        $name = $_SESSION["account"]["Name"];
-                        $email = $_SESSION["account"]["Email"];
+                        $name = $member["Name"];
+                        $email = $member["Email"];
 
-                        echo "<p>Hi $name,</p>
-                        <p>Thank you for checking out with our library. You will receive an email confirming your book order to <u>$email.</u>
-                        Please make sure to return your book(s) on or before <b>$due</b>.</p> 
-                        <p>Late returns will be subject to fines. If you have any questions, visit our front desk or contact us at <u>ourlibrary@email.com</u></p>";
+                        if ($_SESSION["privilege"] === "Member") {
+                            echo "<p>Hi $name,</p>
+                            <p>Thank you for checking out with our library. You will receive an email confirming your book order to <u>$email.</u>
+                            Please make sure to return your book(s) on or before <b>$due</b>.</p> 
+                            <p>Late returns will be subject to fines. If you have any questions, visit our front desk or contact us at <u>maple@leaf.com</u></p>";
+                        }
+                        else {
+                            $empName = $_SESSION["account"]["Name"];
+                            echo "<p>Hi $empName,</p>
+                            <p>Books for $name have been succesfully checked out. They will receive an email confirming their book order to <u>$email.</u>
+                            Their book(s) will be due on <b>$due</b>";
+                        }
                     ?>
                     <p>Click <a href="catalog.php">here</a> to return to the catalog!</p>
-                </div>
-                <div class="summary"> 
+                </section>
+                <section class="summary"> 
                     <h2>Order Summary:</h2>
                     <div class="summary-grid">
-                        <?php if (count($_SESSION["order"]) > 0) {
-                            createSummary();
+                        <?php if (count($order) > 0) {
+                            createSummary($order);
                         }
                         else {
                             echo "<p>No books ordered.</p>";
                         }
                         ?>
                     </div>
-                </div>
+                </section>
             </main>
             <footer>
                 <p>© 2026 Maple Leaf Library</a></p>

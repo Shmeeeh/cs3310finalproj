@@ -87,7 +87,7 @@ select {
 I believe I fixed it but should double check if this ends up 
 being part of the project */
 .checkout-column {
-    max-width: 32%;
+    width: 28%;
     padding: 20px;
     display: flex;
     flex-flow: column nowrap;

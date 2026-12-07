@@ -11,44 +11,21 @@
     $fines = 0;
     $overdue = 0;
 
-    $msg = "<p>To check out books online, please <a href='login.php'>log in</a> to your account!</p><br>
-    <p>If you don't have an account, you can register in person at our front desk.</p>";
+    $msg = "";
 
     //prevent errors when called later when not logged in
     $current = [];
+    $member = [];
 
-    //getting member's currently checked out books
     if (isset($_SESSION["login"])) {
-        $stmt = $conn->prepare("SELECT * FROM CurrentBooks where MemberId = ?");
-        $stmt->bind_param("i", $_SESSION["account"]["MemberID"]);
-        $stmt->execute();
-        $res = $stmt->get_result();
-        $current = mysqli_fetch_all($res, MYSQLI_ASSOC);
-
-        $stmt = $conn->prepare("SELECT COUNT(*) FROM OverdueBooks where MemberId = ?");
-        $stmt->bind_param("i", $_SESSION["account"]["MemberID"]);
-        $stmt->execute();
-        $res = $stmt->get_result();
-        $overdue = mysqli_fetch_all($res, MYSQLI_ASSOC)[0]["COUNT(*)"];
-
-        $outstanding = $_SESSION["account"]["Outstanding"];
-        $max = 5 - $_SESSION["account"]["Outstanding"];
-        $fines = $_SESSION["account"]["Fines"];
-
-        if ($max > 0) {
-            $msg = "<p>You currently have $outstanding books checked out. This means you can check out a maximum of $max more book(s).</p>";
-        }
-        if ($max === 0) {
-            $msg = "<p>You currently have the maximum number of books checked out. Please return your books to check out more.</p>";
-        }
-        {
-        if ($overdue > 0) {
-            $msg = "<p>You currently have $overdue overdue book(s). Return them all to check out more.</p>";
-        }
-        }
-        if ($fines > 0) {
-            $msg = "<p>You currently owe a fine of $$fines. To check out books, you must pay the fine in full.</p>";
-        }
+        //$member var is needed so that both admins and members can check books out
+        if ($_SESSION["privilege"] === "Member") {
+            $member = $_SESSION["account"];
+        }    
+    }
+    else {
+        $msg = "<p>To check out books online, please <a href='login.php'>log in</a> to your account!</p><br>
+        <p>If you don't have an account, you can register in person at our front desk.</p>";
     }
 
     if (!isset($_POST["submit"])) {
@@ -57,11 +34,18 @@
         $_POST["genre"] = "";
     }
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        //submitting for checkout. gets cart goes to page that inserts data
         if ($_POST["submit"] === "submit") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
+            echo print_r($_SESSION["cart"]);
+            $_SESSION["member"] = json_decode($_POST["member-data"], true) ?? [];
             header("Location: insert_transaction.php");
+            exit;
         }
+        //submitting to search. prepares query and retains existing cart/member data
+        //using $member and passing through post instead of $_SESSION var so admin doesn't
+        //retain member info if they change pages
         elseif ($_POST["submit"] === "search") {
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
             $search_title = "%" . $_POST["title"] . "%";
@@ -77,20 +61,86 @@
             $stmt->execute();
             $res = $stmt->get_result();
             $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
+            $member = json_decode($_POST["member-data"], true);
         } 
+        //admin submitting member id to check out. sets $member to row returned from query
+        elseif ($_POST["submit"] === "enterId") {
+            $id = (int) $_POST["memberId"];
+            $stmt = $conn->prepare("SELECT * FROM MemberView WHERE MemberID = ?");
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            $res = $stmt->get_result();
+            $member = $res->fetch_assoc();
+        }
     }
-    else {
+    if (($_POST["submit"] ?? "") !== "search") {
         //Don't need to bind since there's no user input
         $sql = "SELECT * FROM BookView;";
         $res = mysqli_query($conn, $sql);
         $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
     }
 
+    //getting member's current books
+    if (!empty($member)) {
+        $stmt = $conn->prepare("SELECT * FROM CurrentBooks where MemberId = ?");
+        $stmt->bind_param("i", $member["MemberID"]);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $current = mysqli_fetch_all($res, MYSQLI_ASSOC);
+
+        $stmt = $conn->prepare("SELECT COUNT(*) FROM OverdueBooks where MemberId = ?");
+        $stmt->bind_param("i", $member["MemberID"]);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $overdue = mysqli_fetch_all($res, MYSQLI_ASSOC)[0]["COUNT(*)"];
+
+        $outstanding = $member["Outstanding"];
+        $max = 5 - $member["Outstanding"];
+        $fines = $member["Fines"];
+
+        //different message cases
+        if ($_SESSION["privilege"] === "Member") {
+            if ($max > 0) {
+                $msg = "<p>You currently have $outstanding books checked out. This means you can check out a maximum of $max more book(s).</p>";
+            }
+            if ($max === 0) {
+                $msg = "<p>You currently have the maximum number of books checked out. Please return your books to check out more.</p>";
+            }
+            {
+            if ($overdue > 0) {
+                $msg = "<p>You currently have $overdue overdue book(s). Return them all to check out more.</p>";
+            }
+            }
+            if ($fines > 0) {
+                $msg = "<p>You currently owe a fine of $$fines. To check out books, you must pay the fine in full.</p>";
+            }
+        }
+        elseif ($_SESSION["privilege"] === "Admin"){
+            if ($max > 0) {
+                $msg = "<p>Member currently has $outstanding books checked out. This means they can check out a maximum of $max more book(s).</p>";
+            }
+            if ($max === 0) {
+                $msg = "<p>Member currently has the maximum number of books checked out. Please have them return their books to check out more.</p>";
+            }
+            {
+            if ($overdue > 0) {
+                $msg = "<p>Member currently has $overdue overdue book(s). They cannot check out more until they are returned.</p>";
+            }
+            }
+            if ($fines > 0) {
+                $msg = "<p>Member currently owes a fine of $$fines. To check out books, their fine must be paid in full.</p>";
+            }
+        }
+
+    }
+
+    //getting genres for genre list
     $sql = "SELECT DISTINCT Genre FROM BookView;";
     $res = mysqli_query($conn, $sql);
     $genres = mysqli_fetch_all($res, MYSQLI_ASSOC);
 
-    if (!isset($_SESSION["cart"])) {
+    //cart doesn't stay in session if it's an employee, but it does for members
+    if (!isset($_SESSION["cart"]) || empty($member)) {
         $_SESSION["cart"] = [];
     }
 
@@ -101,8 +151,8 @@
     }
     
 
-    //This function creates a <div> with information for a given book row
-    function createBookInfo($row, $max, $fines, $overdue,$current) {
+    //creates a <div> with information for a given book row
+    function createBookInfo($row, $max, $fines, $overdue, $current, $member) {
         $title = $row["Name"];
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
@@ -110,6 +160,7 @@
         $cover = "bookImages/$id.jpeg";
         $genre = $row["Genre"];
 
+        //different cases where the add button might be disabled
         $disabled = false;
         $restricted = $row["Restricted"];
         $unavailable = ($row["Available"] < 1);
@@ -138,7 +189,7 @@
         <p>$author, $date</p>
         <p><i>$genre</i></p>";
 
-        if (isset($_SESSION["login"]) && ($fines <= 0) && ($max > 0) && ($overdue <= 0)) {
+        if (!empty($member) && ($fines <= 0) && ($max > 0) && ($overdue <= 0)) {
             echo "
             <button type='button' id='add-$id' name='add' value='$id' formnovalidate ";
             if ($disabled || $restricted || $unavailable) {
@@ -220,24 +271,30 @@
                 </div>
                 <input type="hidden" id="search-cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
                 <input type="hidden" id="search-current-data" name="current" data-id="<?= htmlspecialchars(json_encode($current)); ?>">
+                <input type="hidden" id="member-data" name="member-data" value="<?=htmlspecialchars(json_encode($member));?>">
             </form>
             <form method="post" autocomplete="off" id="submit-form">
                 <div class="book-grid" data-id="<?= htmlspecialchars(json_encode($books)); ?>" id="books">
                     <?php foreach($books as $row) {
-                        createBookInfo($row, $max, $fines, $overdue, $current);
+                        createBookInfo($row, $max, $fines, $overdue, $current, $member);
                     }
                     ?>
                 </div>
                 <div class="checkout-column">
-                    <div hidden id="max" data-id='<?=5 - $_SESSION["account"]["Outstanding"]?>'></div>
+                    <div hidden id="max" data-id='<?=5 - $member["Outstanding"]?>'></div>
                     <div class="cart-message">
-                        <h2><?php if (isset($_SESSION["login"])) {
-                            echo $_SESSION["account"]["Name"] . "'s Books";
-                        } else {
-                            echo "Checkout";
+                        <h2><?php if (!empty($member)) {
+                            echo "<h2>" . $member["Name"] . "'s Books</h2>";
+                        } elseif (isset($_SESSION["login"])) {
+                            echo "<h2> Enter Member's ID:</h2>
+                            <input name='memberId' id='memberId' type='text' required>
+                            <button name='submit' type='submit' id='submit' value='enterId' class='blue'>Enter</button>";
+                        }
+                        else {
+                            echo "<h2>Checkout<h2>";
                         } ?></h2>
                         <ul>
-                            <?php if (isset($_SESSION["login"])) {
+                            <?php if (!empty($member)) {
                                 foreach($current as $row) {
                                 $title = $row["BookName"];
                                 $author = $row["Author"];
@@ -248,23 +305,24 @@
                         <?=$msg?>
                     </div>
                     <div class="cart">
-                        <?php if (isset($_SESSION["login"])) {
+                        <?php if (!empty($member)) {
                         echo '<h2>Cart</h2>';
                         }?>
                         <ul id="cart-list">
                         </ul>
                         <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
+                        <input type="hidden" id="member-data" name="member-data" value="<?=htmlspecialchars(json_encode($member));?>">
                     </div>
                     <div class="submit">
                         <button id="reset" name="reset" type="reset" formnovalidate
-                        <?php if (!isset($_SESSION["login"])) {
+                        <?php if (!!empty($member)) {
                                 echo "hidden";
                             }?>>Remove All</button>
                         <button name="submit" type="submit" id="submit" value="submit" class="blue"
                         <?php if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
                             echo "disabled ";
                             }
-                            if (!isset($_SESSION["login"])) {
+                            if (!!empty($member)) {
                                 echo "hidden";
                             }
                         ?>

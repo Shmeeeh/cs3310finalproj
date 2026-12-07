@@ -12,17 +12,27 @@
         die("Connection failed: " . mysqli_connect_error());
     }
     
-    $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID) VALUES (?, ?)");
-
     $cart = $_SESSION["cart"];
-    $memberId = $_SESSION["account"]["MemberID"];
+    $memberId = $_SESSION["member"]["MemberID"];
 
-    foreach($cart as $book) {
-        $bookId = $book["BookID"];
-        $stmt->bind_param("ii", $memberId, $bookId);
-        $stmt->execute();
+    if ($_SESSION["privilege"] === "Admin") {
+        $empId = $_SESSION["account"]["EmployeeID"];
+        $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID, EmployeeID) VALUES (?, ?, ?)");
+        foreach($cart as $book) {
+            $bookId = $book["BookID"];
+            $stmt->bind_param("iii", $memberId, $bookId, $empId);
+            $stmt->execute();
+        }
     }
-
+    else {
+        $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID) VALUES (?, ?)");
+        foreach($cart as $book) {
+            $bookId = $book["BookID"];
+            $stmt->bind_param("ii", $memberId, $bookId);
+            $stmt->execute();
+        }
+    }
+    
     //updating session account since database was changed
     $stmt = $conn->prepare("select * from MemberView where MemberID = ?");
     $stmt->bind_param("i", $memberId);
@@ -30,7 +40,9 @@
     $stmt->execute();
     $res = $stmt->get_result();
     $account = $res->fetch_assoc();
-    $_SESSION['account'] = $account;
+    if ($_SESSION["privilege"] === "Member") {
+        $_SESSION['account'] = $account;
+    }
 
     $stmt->close();
     $conn->close();
