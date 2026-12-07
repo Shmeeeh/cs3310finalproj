@@ -14,21 +14,22 @@
     
     $cart = $_SESSION["cart"];
     $memberId = $_SESSION["member"]["MemberID"];
+    $libId = $_SESSION["ill"];
 
     if ($_SESSION["privilege"] === "Admin") {
         $empId = $_SESSION["account"]["EmployeeID"];
-        $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID, EmployeeID) VALUES (?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID, EmployeeID, LibraryID) VALUES (?, ?, ?, ?)");
         foreach($cart as $book) {
             $bookId = $book["BookID"];
-            $stmt->bind_param("iii", $memberId, $bookId, $empId);
+            $stmt->bind_param("iiii", $memberId, $bookId, $empId, $libId);
             $stmt->execute();
         }
     }
     else {
-        $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID) VALUES (?, ?)");
+        $stmt = $conn->prepare("INSERT INTO BookLog (MemberID, BookID, LibraryID) VALUES (?, ?, ?)");
         foreach($cart as $book) {
             $bookId = $book["BookID"];
-            $stmt->bind_param("ii", $memberId, $bookId);
+            $stmt->bind_param("iii", $memberId, $bookId, $libId);
             $stmt->execute();
         }
     }

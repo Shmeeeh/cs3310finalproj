@@ -37,8 +37,8 @@
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         //submitting for checkout. gets cart goes to page that inserts data
         if ($_POST["submit"] === "submit") {
+            $_SESSION["ill"] = $_POST["ill"] ?? "0";
             $_SESSION["cart"] = json_decode($_POST["cart"], true) ?? [];
-            echo print_r($_SESSION["cart"]);
             $_SESSION["member"] = json_decode($_POST["member-data"], true) ?? [];
             header("Location: insert_transaction.php");
             exit;
@@ -313,20 +313,27 @@
                         <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
                         <input type="hidden" id="member-data" name="member-data" value="<?=htmlspecialchars(json_encode($member));?>">
                     </div>
+
                     <div class="submit">
+                        <?php if ($_SESSION["privilege"] === "Admin" && !(empty($member))) {
+                            echo '<label for="ill">ID for ILL (blank for none):</label>
+                            <input name="ill" type="text" id="ill" value="">';
+                        }?>
+                        <div>
                         <button id="reset" name="reset" type="reset" formnovalidate
-                        <?php if (!!empty($member)) {
+                        <?php if (empty($member)) {
                                 echo "hidden";
                             }?>>Remove All</button>
                         <button name="submit" type="submit" id="submit" value="submit" class="blue"
                         <?php if (!isset($_SESSION["cart"]) || count($_SESSION["cart"]) < 1) {
                             echo "disabled ";
                             }
-                            if (!!empty($member)) {
+                            if (empty($member)) {
                                 echo "hidden";
                             }
                         ?>
                       >Check Out</button></div>
+                    </div>
                 </div>
             </form>
         <footer>
