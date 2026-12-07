@@ -9,6 +9,7 @@
 
     $max = 5;
     $fines = 0;
+    $overdue = 0;
 
     $msg = "<p>To check out books online, please <a href='login.php'>log in</a> to your account!</p><br>
     <p>If you don't have an account, you can register in person at our front desk.</p>";
@@ -24,6 +25,12 @@
         $res = $stmt->get_result();
         $current = mysqli_fetch_all($res, MYSQLI_ASSOC);
 
+        $stmt = $conn->prepare("SELECT COUNT(*) FROM OverdueBooks where MemberId = ?");
+        $stmt->bind_param("i", $_SESSION["account"]["MemberID"]);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $overdue = mysqli_fetch_all($res, MYSQLI_ASSOC)[0]["COUNT(*)"];
+
         $outstanding = $_SESSION["account"]["Outstanding"];
         $max = 5 - $_SESSION["account"]["Outstanding"];
         $fines = $_SESSION["account"]["Fines"];
@@ -32,7 +39,12 @@
             $msg = "<p>You currently have $outstanding books checked out. This means you can check out a maximum of $max more book(s).</p>";
         }
         if ($max === 0) {
-            $msg = "<p>You currently have the maximum number of books checked out. Please return your books to check out more.";
+            $msg = "<p>You currently have the maximum number of books checked out. Please return your books to check out more.</p>";
+        }
+        {
+        if ($overdue > 0) {
+            $msg = "<p>You currently have $overdue overdue book(s). Return them all to check out more.</p>";
+        }
         }
         if ($fines > 0) {
             $msg = "<p>You currently owe a fine of $$fines. To check out books, you must pay the fine in full.</p>";
@@ -80,10 +92,13 @@
 
     //echo json_encode($books);
     mysqli_close($conn);
+    if ($stms !== null) {
+        $stms->close();
+    }
     
 
     //This function creates a <div> with information for a given book row
-    function createBookInfo($row, $max, $fines, $current) {
+    function createBookInfo($row, $max, $fines, $overdue,$current) {
         $title = $row["Name"];
         $author = $row["Author"];
         $date = substr($row["Date"], 0, 4);
@@ -199,7 +214,7 @@
             <form method="post" autocomplete="off" id="submit-form">
                 <div class="book-grid" data-id="<?= htmlspecialchars(json_encode($books)); ?>" id="books">
                     <?php foreach($books as $row) {
-                        createBookInfo($row, $max, $fines, $current);
+                        createBookInfo($row, $max, $fines, $overdue, $current);
                     }
                     ?>
                 </div>
@@ -220,7 +235,7 @@
                         <h2>Cart</h2>
                         <ul id="cart-list">
                         </ul>
-                        <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>"?>
+                        <input type="hidden" id="cart-data" name="cart" data-id="<?= htmlspecialchars(json_encode($_SESSION["cart"])); ?>">
                     </div>
                     <div class="submit">
                         <button id="reset" name="reset" type="reset" formnovalidate>Remove All</button>
