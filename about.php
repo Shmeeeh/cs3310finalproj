@@ -3,6 +3,7 @@
     <head>
             <title>About</title>
             <link rel="stylesheet" href="styles/style.css">
+            <link rel="stylesheet" href="styles/index_style.css">
             <script src="catalog_script.js" defer></script>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +26,7 @@
                 </ul>
             </nav>
         </header>
-        <main>
+        <main class="content">
             <h2>About Us</h2>
             <h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
             We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,
