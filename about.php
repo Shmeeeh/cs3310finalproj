@@ -3,7 +3,7 @@
     <head>
             <title>About</title>
             <link rel="stylesheet" href="styles/style.css">
-            <link rel="stylesheet" href="styles/index_style.css">
+            <link rel="stylesheet" href="styles/about_style.css">
             <script src="catalog_script.js" defer></script>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,16 @@
             </nav>
         </header>
         <main class="content">
-            <h2>About Us</h2>
-            <h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
-            We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,
-            you can also obtain books from our other associate libraries using the InterLibrary Loan feature.
+			<div class='box'>
+                <h1>About Us</h1>
+			    <img src="maple_logo.jpeg" alt="Maple leaf logo" width="500" height="300">
+
+                <h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
+                We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,
+                you can also obtain books from our other associate libraries using the InterLibrary Loan feature.</h4>
                     <br>
-            Come find us at 1 Maple Street, Plymouth, NH, 03264.</h4>
+                <h3>Come find us at 1 Maple Street, Plymouth, NH, 03264!</h3>
+			</div>
         </main>
     <footer>
         <p>© 2026 Maple Leaf Library</a></p>
