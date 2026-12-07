@@ -7,6 +7,16 @@ body {
     background-color: #E0E0E0;
 }
 
+.page {
+    display: flex;
+    flex-flow: column nowrap;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}
+
 header, footer {
     text-align: center;
     background-color: #282C80;
@@ -50,11 +60,6 @@ h3 {
 
 p {
     font-size: 18px;
-}
-
-h2 {
-    font-size: 26px;
-    margin: 12px;
 }
 
 h4 {

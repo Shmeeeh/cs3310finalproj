@@ -45,6 +45,7 @@ select {
 
 #submit-form {
     display:flex;
+    flex-grow: 1;
 }
 
 .book-grid {
@@ -115,6 +116,11 @@ being part of the project */
 
 h4 {
     margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 26px;
+    margin: 12px;
 }
 
 .cart {

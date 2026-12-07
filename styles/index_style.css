@@ -1,0 +1,28 @@
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    flex-grow: 1;
+    justify-items: center;
+    justify-content: center;
+}
+
+section {
+    width: 80%;
+    border: solid #282C80 2px;
+    border-radius: 12px;
+    background-color: white;
+    padding: 30px;
+}
+
+.event {
+    margin: 16px 0;
+}
+
+h4 {
+    margin: 4px 0;
+}
+
+button {
+    padding: 10px;
+}

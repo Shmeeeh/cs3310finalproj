@@ -1,16 +1,17 @@
 <!Doctype HTML>
 <html>
-<head>
-        <title>About</title>
-        <link rel="stylesheet" href="styles/style.css">
-        <script src="catalog_script.js" defer></script>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
-</head>
-<body>
-<header>
+    <head>
+            <title>About</title>
+            <link rel="stylesheet" href="styles/style.css">
+            <script src="catalog_script.js" defer></script>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="page">
+        <header>
             <h1>Maple Leaf Library</h1>
             <nav>
                 <ul>
@@ -24,14 +25,17 @@
                 </ul>
             </nav>
         </header>
-<h2>About Us</h2>
-<h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
-We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,
-you can also obtain books from our other associate libraries using the InterLibrary Loan feature.
-        <br>
-Come find us at 1 Maple Street, Plymouth, NH, 03264.</h4>
-</body>
-<footer>
-            <p>© 2026 Maple Leaf Library</a></p>
-</footer>
+        <main>
+            <h2>About Us</h2>
+            <h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
+            We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,
+            you can also obtain books from our other associate libraries using the InterLibrary Loan feature.
+                    <br>
+            Come find us at 1 Maple Street, Plymouth, NH, 03264.</h4>
+        </main>
+    <footer>
+        <p>© 2026 Maple Leaf Library</a></p>
+    </footer>
+    <div>
+    </body>
 </html>
