@@ -103,8 +103,21 @@ being part of the project */
 }
 
 .cart-message {
-    width: 70%;
+    width: 80%;
     align-self: center;
+}
+
+.cart-message p {
+    font-size: 20px;
+}
+
+#current-books {
+    margin: 12px;
+    display: inline-block;
+    text-align: left;
+}
+li {
+    font-size: 20px;
 }
 
 .input {
@@ -166,21 +179,71 @@ h2 {
         width: 100%;
         padding: 0;
     }
+
+    #search-form {
+        display: flex;
+        width: 100%;
+        flex-flow: column nowrap;
+        align-items: center;
+        justify-content: center;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+
+    #search-form input {
+        width: 70%;
+        display: flex;
+        flex-flow: row wrap;
+        margin-left: 2px;
+        min-width: 0;
+    }
+
+    .search-div {
+        min-width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 840px) and (min-width: 720px) {
     form {
         flex-flow: column nowrap;
     }
 
     .book-grid {
         width: 100%;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
         padding: 0;
     }
 
     .checkout-column {
         width: 100%;
         padding: 0;
+    }
+
+    #search-form {
+        display: flex;
+        width: 100%;
+        flex-flow: column nowrap;
+        align-items: center;
+        justify-content: center;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+
+        #search-form input {
+        width: 70%;
+        display: flex;
+        flex-flow: row wrap;
+        margin-left: 2px;
+        min-width: 0;
+    }
+
+    .search-div {
+        min-width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 }

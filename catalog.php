@@ -293,7 +293,7 @@
                         else {
                             echo "<h2>Checkout<h2>";
                         } ?></h2>
-                        <ul>
+                        <ul id="current-books">
                             <?php if (!empty($member)) {
                                 foreach($current as $row) {
                                 $title = $row["BookName"];

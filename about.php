@@ -34,7 +34,7 @@
         <main class="content">
 			<div class='box'>
                 <h1>About Us</h1>
-			    <img src="additional_images/maple_logo.jpeg" alt="Maple leaf logo" width="500" height="300">
+			    <img src="additional_images/maple_logo.jpeg" alt="Maple leaf logo">
 
                 <h4>Located in Plymouth, NH, nestled in the midst of a maple grove, the newly opened Maple Leaf Library has a vast collection of hand-picked books to choose from. Named after our beloved founder, Mr. Maple Leaf, we started this library in 2026 to nurture a love for books in the community.
                 We are currently working on expanding our collection, and will soon include other formats such as movies and audiobooks. Through the Maple Street Library,

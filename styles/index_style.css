@@ -26,3 +26,11 @@ h4 {
 button {
     padding: 10px;
 }
+
+@media (max-width: 840px) {
+    .content {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: space-evenly;
+    }
+}

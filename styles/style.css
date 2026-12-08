@@ -108,3 +108,9 @@ input {
     max-height: 20vh;
     margin: 15px;
 }
+
+@media (max-width: 840px) {
+    .nav {
+        padding: 20px 30px;
+    }
+}
