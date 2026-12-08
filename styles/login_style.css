@@ -2,19 +2,20 @@ section {
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
-    width: 25%;
-    height: 45vh;
+    min-width: 25%;
+    min-height: 45vh;
     border: solid #282C80 2px;
     border-radius: 12px;
     background-color: white;
     padding: 30px;
+    margin: 30px 0;
 }
 
 .input {
     display: flex;
     flex-flow: row wrap;
     align-items: center;
-    margin: 16px 0;
+    margin: 20px 0;
     font-size: 18px;
 }
 
@@ -32,12 +33,21 @@ hr {
     justify-content: center;
 }
 
+form {
+    width: 100%;
+}
+
+.save {
+    width: 30%;
+}
+
 button {
-    padding: 10px;
+    padding: 16px;
 }
 
 .buttons {
     display: flex;
+    justify-content: center;
     gap: 8px;
     margin: 24px 0;
 }

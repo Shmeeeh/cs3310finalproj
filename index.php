@@ -54,9 +54,9 @@
                 <?php
                     if (isset($_SESSION["login"])) {
                         $name = $_SESSION["account"]["Name"];
-                        echo "<h3>Logged in as $name</h3>
+                        echo "<h2>Logged in as $name</h2>
                         <form method='post' action='logout.php'>
-                        <button type='submit' class='blue'>Log Out</button>";
+                        <button type='submit' class='blue logout'>Log Out</button>";
                     }
                     else {
                         echo "<h2>Login</h2>
@@ -83,7 +83,7 @@
             </section>
         </main>
         <footer>
-            <p>© 2026 Maple Leaf Library</a></p>
+            <p>© 2026 Maple Leaf Library</p>
         </footer>
     </div>
     </body>

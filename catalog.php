@@ -337,7 +337,7 @@
                 </div>
             </form>
         <footer>
-            <p>© 2026 Maple Leaf Library</a></p>
+            <p>© 2026 Maple Leaf Library</p>
         </footer>
     </div>
     </body>

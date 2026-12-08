@@ -5,6 +5,10 @@
         header("Location: login.php");
         exit;
     }
+    if ($_SESSION["privilege"] !== "Member") {
+        header("Location: account.php");
+        exit;
+    }
 
     // basic database setup
     include("database_info.inc");
@@ -14,17 +18,22 @@
     }
 
     $id = $_SESSION["account"]["MemberID"];
-    $books = [];
 
     if (($_POST["submit"] ?? "")!== "history") {
-        $stmt = $conn->prepare("SELECT BookID, BookName, Author, BookDate, DueDate FROM CurrentBooks WHERE MemberID = ?");
+        $stmt = $conn->prepare("SELECT BookID, BookName, Author, BookDate, DueDate FROM CurrentBooks WHERE MemberID  = ? ORDER BY DueDate");
         $stmt->bind_param("i", $id);
         $stmt->execute();
         $res = $stmt->get_result();
-        $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
+    }
+    else {
+        $stmt = $conn->prepare("SELECT TransactionDate, BookName, Author, TimesRenewed, DueDate, DateReturned FROM TransactionHistory  WHERE MemberID = ? ORDER BY TransactionID");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $res = $stmt->get_result();
     }
 
-    function createSummary($books) {
+    function currentBooks($res) {
+        $books = mysqli_fetch_all($res, MYSQLI_ASSOC);
         foreach($books as $book) {
             $id = $book["BookID"];
             $title = $book["BookName"];
@@ -38,10 +47,29 @@
 
             echo "<div class='book'>
                 <img src='$cover' alt='Cover of $title by $author'>
-                <h3>$title</h3>
+                <h4>$title</h4>
                 <p>$author, $date</p>
                 <p>Due $dueOn</p></div>";
         }
+    }
+
+    function history($res, $Head) {
+        print ("<table>\n");
+        if ($Head) {
+            print ("<tr>\n");
+            while ($fieldinfo = mysqli_fetch_field($res))
+                printf("<td><b>$fieldinfo->name</b></td>");
+            print ("</tr>\n");
+        }
+        while ($row = $res->fetch_assoc()) {
+            print ("<tr>\n");
+            $columns = array_keys($row);
+            foreach ($columns as $column) {
+                print ("<td>{$row[$column]}</td>");
+            }
+            print ("</tr>\n");
+        }
+        print ("</table>\n");
     }
 
     mysqli_close($conn);
@@ -74,26 +102,47 @@
                 </ul>
             </nav>
         </header>
+        <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</h2>
         <main>
-        <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</p>
-        <section>
+        <section class="book-info">
+            <h3>Borrow History</h3>
             <form method="post">
-                <button type="submit" name="submit" value="current">View Current Books</button>
-                <button type="submit" name="submit" value="history">View Borrow History</button>
+                <button type="submit" name="submit" value="current" class="blue">View Current Books</button>
+                <button type="submit" name="submit" value="history" class="blue">View Entire History</button>
             </form>
-            <?php if (!isset($_POST["submit"])) {
+            <div class="books">
                 
-            }?>
-            <div class="current">
-                <h3>Current Books:</h3>
-                <div class="grid">
-                <?php createSummary($books);?>
+                <?php if (($_POST["submit"] ?? "")!== "history") {
+                    echo 
+                    '<div class="grid">';
+                        currentBooks($res);
+                    }
+                    else {
+                        echo
+                        '<div class="table">';
+                        history($res, true);
+                    }?>
                 </div>
             </div>
         </section>
+        <section class="account-info">
+            <h3>Account Info</h3>
+            <hr>
+            <ul>
+                <li><b>Name: </b><?=$_SESSION["account"]["Name"]?></li>
+                <li><b>Email: </b><?=$_SESSION["account"]["Email"]?></li>
+                <li><b>Phone #: </b><?=$_SESSION["account"]["Phone"]?></li>
+                <li><b>Address: </b><?=$_SESSION["account"]["Address"]?></li>
+                <li><b>Member ID: </b><?=$_SESSION["account"]["MemberID"]?></li>
+                <li><b>Fines Owed: </b>$<?=$_SESSION["account"]["Fines"]?></li>
+                <li><b>Current Books: </b><?=$_SESSION["account"]["Outstanding"]?></li>
+            </ul>
+            <hr>
+            <a href="edit_account.php">Edit Info</a>
+        </section>
         </main>
         <footer>
-            <p>© 2026 Maple Leaf Library</a></p>
+            <p>© 2026 Maple Leaf Library</p>
         </footer>
     </body>
 </html>

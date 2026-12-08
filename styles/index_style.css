@@ -28,7 +28,6 @@ h4 {
     flex-flow: column nowrap;
     align-items: center;
     width: 50%;
-    min-height: 45vh;
 }
 
 .input {
@@ -56,6 +55,11 @@ button {
     display: flex;
     gap: 8px;
     margin: 24px 0;
+}
+
+.logout {
+    margin: 12px;
+    padding: 16px;
 }
 
 @media (max-width: 840px) {

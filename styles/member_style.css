@@ -1,10 +1,17 @@
-.current {
-    width: 40%;
+header ul {
+    text-align: center;
+}
+
+.books {
+    width: 100%;
     text-align: center;
     display: flex;
     flex-flow: column nowrap;
     place-items: center center;
-    font-size: 22px;
+}
+
+.book {
+    padding: 12px;
 }
 
 .grid {
@@ -15,6 +22,79 @@
     place-items: center center;
 }
 
+section {
+    border: solid #282C80 2px;
+    border-radius: 12px;
+    background-color: white;
+    padding: 30px;
+    text-align: center;
+    margin: 24px 0;
+}
+
 button {
     padding: 10px;
+    margin: 0 6px;
+}
+
+form {
+    margin: 32px;
+}
+
+table {
+    border: 2px solid;
+    border-collapse: collapse;
+    font-size: 18px;
+    font-family: "Lato";
+    background-color: white;
+    margin: 10px;
+}
+
+th, td {
+  border: 1px solid;
+  padding: 6px;
+}
+
+main {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    align-items: start;
+}
+
+h2 {
+    font-size: 32px;
+    margin: 24px;
+}
+
+h3 {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+h3 {
+    font-family: "Roboto Slab";
+}
+
+h4 {
+    font-family: "Lato";
+}
+
+ul {
+    text-align: left;
+    list-style: none;
+    font-size: 18px;
+}
+
+li {
+    margin: 8px;
+}
+
+a {
+    font-family: "Lato";
+    color: #282C80;
+    font-size: 18px;
+}
+
+hr {
+    margin: 20px 0;
 }

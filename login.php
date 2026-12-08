@@ -58,7 +58,7 @@
             </section>
         </main>
         <footer>
-            <p>© 2026 Maple Leaf Library</a></p>
+            <p>© 2026 Maple Leaf Library</p>
         </footer>
     </body>
 </html>
