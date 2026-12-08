@@ -1,0 +1,20 @@
+.current {
+    width: 40%;
+    text-align: center;
+    display: flex;
+    flex-flow: column nowrap;
+    place-items: center center;
+    font-size: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    place-items: center center;
+}
+
+button {
+    padding: 10px;
+}

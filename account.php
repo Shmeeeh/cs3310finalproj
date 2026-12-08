@@ -5,6 +5,10 @@
         header("Location: login.php");
         exit;
     }
+    if ($_SESSION["privilege"] === "Member"){
+        header("Location: member_account.php");
+        exit;
+    }
 
     // basic database setup
     include("database_info.inc");
@@ -24,7 +28,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
     </head>
-    <body>
+    <body class="page">
         <header>
             <h1>Account</h1>
             <nav>
@@ -40,7 +44,6 @@
         <main>
             <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</p>
             <?=$_SESSION["privilege"]?>
-        </main>
         <!-- This upcoming section should only show when session privilege == "Admin", free for now for debug purposes -->
         <section>
             <Form Method="post" Action="admin_page.php">
@@ -56,6 +59,7 @@
                 <Input Type="submit" Name="submit" Value="Show result">
             </Form>
         </section>
+        </main>
         <footer>
             <p>© 2026 Maple Leaf Library</a></p>
         </footer>

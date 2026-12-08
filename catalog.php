@@ -146,8 +146,8 @@
 
     //echo json_encode($books);
     mysqli_close($conn);
-    if ($stms !== null) {
-        $stms->close();
+    if ($stmt !== null) {
+        $stmt->close();
     }
     
 
