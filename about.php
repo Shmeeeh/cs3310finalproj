@@ -8,7 +8,6 @@
             <title>About</title>
             <link rel="stylesheet" href="styles/style.css">
             <link rel="stylesheet" href="styles/about_style.css">
-            <script src="catalog_script.js" defer></script>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <link rel="preconnect" href="https://fonts.googleapis.com">
             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

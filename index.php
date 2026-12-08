@@ -39,6 +39,7 @@
         <main class="content">
             <section id="events">
                 <h2>Upcoming Events</h2>
+                <hr>
                 <div class="event">
                     <h4>Knitting Club</h4>
                     <p> Join our Knitting Club. Open to all ages and all proficiency levels. Located in the Conservatory on Floor 2. </p>
@@ -47,6 +48,7 @@
                     <h4>Finger Puppet Making</h4>
                     <p> A fun activity for kids aged 4-10. Make finger puppets using felt, glue, and googly eyes! Followed by a puppet show and snacks. The event will be led by Koa. Located in the Kids Cove on Floor 1.</p>
                 </div>
+                <hr>
             </section>
             <section id="login">
                 <?php
@@ -60,18 +62,20 @@
                         echo "<h2>Login</h2>
                             $errormsg
                         <hr>
-                        <fieldset>
                         <form method='post' action='authenticate.php'>
-                            <label for='email'>Email:</label>
-                            <input name='email' id='email' type='text' class='text-input' required autocomplete='off'>
-                            <br>
-                            <label for='password'>Password:</label>
-                            <input name='password' id='password' type='password' class='text-input' required autocomplete='off'>
-                            <br>
-                            <button type='submit' name='login' value='member' class='blue'>Member Login</button>
-                            <button type='submit' name='login' value='employee' class='blue'>Employee Login</button>
+                            <div class='input'>
+                                <label for='email'>Email:</label>
+                                <input name='email' id='email' type='text' class='text-input' required autocomplete='off'></input>
+                            </div>
+                            <div class='input'>
+                                <label for='password'>Password:</label>
+                                <input name='password' id='password' type='password' class='text-input' required autocomplete='off'></input>
+                            </div>
+                            <div class='buttons'>
+                                <button type='submit' name='login' value='member' class='blue'>Member Login</button>
+                                <button type='submit' name='login' value='employee' class='blue'>Employee Login</button>
+                            </div>
                         </form>
-                        </fieldset>
                         <hr>
                         <p>Don't have an account? Visit the front desk to register!</p>";
                     }

@@ -23,8 +23,39 @@ h4 {
     margin: 4px 0;
 }
 
+#login {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    width: 50%;
+    min-height: 45vh;
+}
+
+.input {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    margin: 16px 0;
+    font-size: 18px;
+}
+
+input {
+    width: 60%;
+}
+
+hr {
+    margin: 10px;
+    width: 100%;
+}
+
 button {
     padding: 10px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+    margin: 24px 0;
 }
 
 @media (max-width: 840px) {
