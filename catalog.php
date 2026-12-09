@@ -13,6 +13,8 @@
 
     $msg = "";
 
+    $stmt = null;
+
     //prevent errors when called later when not logged in
     $current = [];
     $member = [];
@@ -315,10 +317,11 @@
                     </div>
 
                     <div class="submit">
-                        <?php if ($_SESSION["privilege"] === "Admin" && !(empty($member))) {
+                        <?php if (isset($_SESSION["privilege"])) {
+                        if ($_SESSION["privilege"] === "Admin" && !(empty($member))) {
                             echo '<label for="ill">ID for ILL (blank for none):</label>
                             <input name="ill" type="text" id="ill" value="">';
-                        }?>
+                        }}?>
                         <div>
                         <button id="reset" name="reset" type="reset" formnovalidate
                         <?php if (empty($member)) {

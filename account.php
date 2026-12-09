@@ -35,22 +35,36 @@
             exit;
         }
         else {
+            $instruction = "";
+            $append = "";
+            $superappend = ";";
             switch ($_POST['table']) {
                 case "TransactionHistory":
-                    $stmt = $conn->prepare("SELECT * FROM TransactionHistory ORDER BY TransactionID;");
+                    $instruction = "SELECT * FROM TransactionHistory";
+                    $append = "TransactionID";
+                    $superappend = " ORDER BY TransactionID;";
                     break;
                 case "BookView":
-                    $stmt = $conn->prepare("SELECT * FROM BookView;");
+                    $instruction = "SELECT * FROM BookView";
+                    $append = "BookID";
                     break;
                 case "EmployeeView":
-                    $stmt = $conn->prepare("SELECT * FROM EmployeeView;");
+                    $instruction = "SELECT * FROM EmployeeView";
+                    $append = "EmployeeID";
                     break;
                 case "MemberView":
-                    $stmt = $conn->prepare("SELECT * FROM MemberView;");
+                    $instruction = "SELECT * FROM MemberView";
+                    $append = "MemberID";
                     break;
                 default:
-                    $stmt = $conn->prepare("SELECT * FROM CurrentBooks ORDER BY TransactionID;");
+                    $instruction = "SELECT * FROM CurrentBooks";
+                    $append = "TransactionID";
+                    $superappend = " ORDER BY TransactionID;";
             }
+            if ($_POST['sort']) {
+                $instruction .= " WHERE " . $append . " = " . $_POST['sort'];
+            }
+            $stmt = $conn->prepare($instruction . $superappend);
         }
         $stmt->execute();
         $res = $stmt->get_result();
@@ -139,6 +153,7 @@
                     <Option value="MemberView" <?php if (($_POST["table"] ?? "") === "MemberView") echo "selected"; ?>>Members</Option>
                     <Option value="ProviderView" <?php if (($_POST["table"] ?? "") === "ProviderView") echo "selected"; ?>>Providers</Option>
                 </select>
+                <input Type="text" Name="sort" Value="">
                 <Input Type="submit" Name="submit" Value="Show result">
             </Form>
         </section>

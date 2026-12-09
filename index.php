@@ -42,11 +42,11 @@
                 <hr>
                 <div class="event">
                     <h4>Knitting Club</h4>
-                    <p> Join our Knitting Club. Open to all ages and all proficiency levels. Located in the Conservatory on Floor 2. </p>
+                    <p> Join our Knitting Club! Open to all ages and all proficiency levels. Located in the Conservatory on Floor 2.</p>
                 </div>
                 <div class="event">
                     <h4>Finger Puppet Making</h4>
-                    <p> A fun activity for kids aged 4-10. Make finger puppets using felt, glue, and googly eyes! Followed by a puppet show and snacks. The event will be led by Koa. Located in the Kids Cove on Floor 1.</p>
+                    <p> A fun activity for kids aged 4-10! Make finger puppets using felt, glue, and googly eyes! Followed by a puppet show and snacks. The event will be led by Koa. Located in the Kids Cove on Floor 1.</p>
                 </div>
                 <hr>
             </section>
