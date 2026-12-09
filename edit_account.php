@@ -54,7 +54,7 @@
                 </div>
                 <div class="input">
                     <label for="email">Email:</label>
-                    <input name="email" id="email" type="text" class="text-input" autocomplete="off" value='<?=$_SESSION["account"]["Email"]?>'></input>
+                    <input name="email" id="email" type="email" class="text-input" autocomplete="off" value='<?=$_SESSION["account"]["Email"]?>'></input>
                 </div>
                 <div class="input">
                     <label for="phone">Phone #:</label>
