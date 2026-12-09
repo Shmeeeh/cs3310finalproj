@@ -35,14 +35,6 @@
     margin: 5px;
 }
 
-select {
-    background: white;
-    border: solid gray 1px;
-    border-radius: 8px;
-    padding: 2px;
-    margin: 4px;
-}
-
 #submit-form {
     display:flex;
     flex-grow: 1;

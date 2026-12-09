@@ -36,33 +36,72 @@
         }
         else {
             $instruction = "";
-            $append = "";
             $superappend = ";";
+            $count = 0;
+            $t = true;
+            $b = true;
+            $m = true;
             switch ($_POST['table']) {
                 case "TransactionHistory":
                     $instruction = "SELECT * FROM TransactionHistory";
-                    $append = "TransactionID";
                     $superappend = " ORDER BY TransactionID;";
                     break;
                 case "BookView":
                     $instruction = "SELECT * FROM BookView";
-                    $append = "BookID";
+                    $t = false;
+                    $b = false;
+                    break;
+                case "OverdueBooks":
+                    $instruction = "SELECT * FROM OverdueBooks";
+                    $superappend = " ORDER BY TransactionID;";
+                    break;
+                case "CurrentILL":
+                    $instruction = "SELECT * FROM CurrentILL";
+                    $superappend = " ORDER BY TransactionID;";
                     break;
                 case "EmployeeView":
                     $instruction = "SELECT * FROM EmployeeView";
-                    $append = "EmployeeID";
+                    $t = false;
+                    $b = false;
+                    $m = false;
                     break;
                 case "MemberView":
-                    $instruction = "SELECT * FROM MemberView";
-                    $append = "MemberID";
+                    $instruction = "SELECT * FROM MemberViewNoPasswords";
+                    $t = false;
+                    $b = false;
+                    break;
+                case "ProviderView":
+                    $instruction = "SELECT * FROM ProviderView";
+                    $t = false;
+                    $b = false;
+                    $m = false;
                     break;
                 default:
                     $instruction = "SELECT * FROM CurrentBooks";
-                    $append = "TransactionID";
                     $superappend = " ORDER BY TransactionID;";
             }
-            if ($_POST['sort']) {
-                $instruction .= " WHERE " . $append . " = " . $_POST['sort'];
+            if ($_POST['transactionId'] !== "" && $t) {
+                $instruction .= " WHERE TransactionID ="  . $_POST['transactionId'];
+                $count++;
+            }
+            if ($_POST['memberId'] !== "" && $m) {
+                if ($count > 0) {
+                    $instruction .= " AND";
+                }
+                else {
+                   $instruction .= " WHERE";
+                }
+                $instruction .= " MemberID = " . $_POST['memberId'];
+                $count++;
+            }
+            if ($_POST['bookId'] !== "" && $b) {
+                if ($count > 0) {
+                    $instruction .= " AND";
+                }
+                else {
+                   $instruction .= " WHERE";
+                }
+                $instruction .= " BookID = " . $_POST['bookId'];
             }
             $stmt = $conn->prepare($instruction . $superappend);
         }
@@ -143,7 +182,8 @@
             <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</h2>
         <section>
             <Form Method="post">
-                <select name="table" required>
+                <label for="table">View Table:</label>
+                <select name="table" id="table" required>
                     <Option value="CurrentBooks" <?php if (($_POST["table"] ?? "") === "CurrentBooks") echo "selected"; ?>>Current Books</Option>
                     <Option value="OverdueBooks" <?php if (($_POST["table"] ?? "") === "OverdueBooks") echo "selected"; ?>>Overdue Books</Option>
                     <Option value="CurrentILL" <?php if (($_POST["table"] ?? "") === "CurrentILL") echo "selected"; ?>>Current ILLs</Option>
@@ -153,8 +193,14 @@
                     <Option value="MemberView" <?php if (($_POST["table"] ?? "") === "MemberView") echo "selected"; ?>>Members</Option>
                     <Option value="ProviderView" <?php if (($_POST["table"] ?? "") === "ProviderView") echo "selected"; ?>>Providers</Option>
                 </select>
-                <input Type="text" Name="sort" Value="">
-                <Input Type="submit" Name="submit" Value="Show result">
+                <label for="transactionId">Filter by Transaction ID:</label>
+                <input Type="text" Name="transactionId" id="transactionId" Value="">
+                <label for="transactionId">Filter by Member ID:</label>
+                <input Type="text" Name="memberId" id="memberId" Value="">
+                <label for="transactionId">Filter by Book ID:</label>
+                <input Type="text" Name="bookId" id="bookId" Value="">
+                <button type="reset" name="clear">Clear</button>
+                <button Type="submit" Name="submit" class="blue">Show Result</button>
             </Form>
         </section>
         <?php echo_table($res, true);?>

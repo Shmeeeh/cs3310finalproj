@@ -74,6 +74,14 @@ button {
     font-size: 17px;
 }
 
+select {
+    background: white;
+    border: solid gray 1px;
+    border-radius: 8px;
+    padding: 2px;
+    margin: 4px;
+}
+
 button:hover {
     background-color: #F2F2F2;
 }
