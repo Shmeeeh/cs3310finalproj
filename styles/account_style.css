@@ -1,20 +1,47 @@
 table {
     border: 2px solid;
     border-collapse: collapse;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Lato";
     background-color: white;
     margin: 10px;
     text-align: center;
 }
 
+section {
+    border: solid #282C80 2px;
+    border-radius: 12px;
+    background-color: white;
+    padding: 30px;
+    text-align: center;
+    margin: 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-flow: column nowrap;
+    min-width: 70%;
+}
+
+main {
+    display: flex;
+    flex-direction: column nowrap;
+    justify-content: center;
+    align-items: start;
+}
+
+
 th, td {
   border: 1px solid;
-  padding: 6px;
+  padding: 4px;
 }
 
 button {
     padding: 10px
+}
+
+table button {
+    padding: 5px;;
+    font-size: 16px;
 }
 
 h2 {
@@ -22,3 +49,47 @@ h2 {
     margin: 24px;
 }
 
+h3 {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+h3 {
+    font-family: "Roboto Slab";
+}
+
+h4 {
+    font-family: "Lato";
+}
+
+hr {
+    margin: 16px;
+    width: 100%;
+}
+
+#search {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0;
+}
+
+.input-div {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    text-align: center;
+}
+
+input {
+    margin-left: 0;
+}
+
+.gray {
+    background-color: #E0E0E0;
+}
+
+.gray:hover {
+    background-color: #C9C9C9;
+}

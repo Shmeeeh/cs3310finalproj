@@ -178,32 +178,46 @@
                 </ul>
             </nav>
         </header>
-        <main>
             <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</h2>
+        <main>
         <section>
-            <Form Method="post">
-                <label for="table">View Table:</label>
-                <select name="table" id="table" required>
-                    <Option value="CurrentBooks" <?php if (($_POST["table"] ?? "") === "CurrentBooks") echo "selected"; ?>>Current Books</Option>
-                    <Option value="OverdueBooks" <?php if (($_POST["table"] ?? "") === "OverdueBooks") echo "selected"; ?>>Overdue Books</Option>
-                    <Option value="CurrentILL" <?php if (($_POST["table"] ?? "") === "CurrentILL") echo "selected"; ?>>Current ILLs</Option>
-                    <Option value="TransactionHistory" <?php if (($_POST["table"] ?? "") === "TransactionHistory") echo "selected"; ?>>Transaction History</Option>
-                    <Option value="BookView" <?php if (($_POST["table"] ?? "") === "BookView") echo "selected"; ?>>Books</Option>
-                    <Option value="EmployeeView" <?php if (($_POST["table"] ?? "") === "EmployeeView") echo "selected"; ?>>Employees</Option>
-                    <Option value="MemberView" <?php if (($_POST["table"] ?? "") === "MemberView") echo "selected"; ?>>Members</Option>
-                    <Option value="ProviderView" <?php if (($_POST["table"] ?? "") === "ProviderView") echo "selected"; ?>>Providers</Option>
-                </select>
-                <label for="transactionId">Filter by Transaction ID:</label>
-                <input Type="text" Name="transactionId" id="transactionId" Value="">
-                <label for="transactionId">Filter by Member ID:</label>
-                <input Type="text" Name="memberId" id="memberId" Value="">
-                <label for="transactionId">Filter by Book ID:</label>
-                <input Type="text" Name="bookId" id="bookId" Value="">
-                <button type="reset" name="clear">Clear</button>
+            <h3>Admin View</h3>
+            <div>
+                <a href="registration.php"><button class="blue">Register New Member</button></a>
+                <a href="add_book.php"><button class="blue">Add New Book</button></a>
+            </div>
+            <hr>
+            <Form Method="post" id="search">
+                <div class="input-div">
+                    <label for="table">View Table:</label>
+                    <select name="table" id="table" required>
+                        <Option value="CurrentBooks" <?php if (($_POST["table"] ?? "") === "CurrentBooks") echo "selected"; ?>>Current Books</Option>
+                        <Option value="OverdueBooks" <?php if (($_POST["table"] ?? "") === "OverdueBooks") echo "selected"; ?>>Overdue Books</Option>
+                        <Option value="CurrentILL" <?php if (($_POST["table"] ?? "") === "CurrentILL") echo "selected"; ?>>Current ILLs</Option>
+                        <Option value="TransactionHistory" <?php if (($_POST["table"] ?? "") === "TransactionHistory") echo "selected"; ?>>Transaction History</Option>
+                        <Option value="BookView" <?php if (($_POST["table"] ?? "") === "BookView") echo "selected"; ?>>Books</Option>
+                        <Option value="EmployeeView" <?php if (($_POST["table"] ?? "") === "EmployeeView") echo "selected"; ?>>Employees</Option>
+                        <Option value="MemberView" <?php if (($_POST["table"] ?? "") === "MemberView") echo "selected"; ?>>Members</Option>
+                        <Option value="ProviderView" <?php if (($_POST["table"] ?? "") === "ProviderView") echo "selected"; ?>>Providers</Option>
+                    </select>
+                </div>
+                <div class="input-div">
+                    <label for="transactionId">Filter by Transaction ID:</label>
+                    <input Type="text" Name="transactionId" id="transactionId" Value="">
+                </div>
+                <div class="input-div">
+                    <label for="transactionId">Filter by Member ID:</label>
+                    <input Type="text" Name="memberId" id="memberId" Value="">
+                </div>
+                <div class="input-div">
+                    <label for="transactionId">Filter by Book ID:</label>
+                    <input Type="text" Name="bookId" id="bookId" Value="">
+                </div>
+                <button type="reset" name="clear" class="gray">Clear</button>
                 <button Type="submit" Name="submit" class="blue">Show Result</button>
             </Form>
-        </section>
         <?php echo_table($res, true);?>
+        </section>
         </main>
         <footer>
             <p>© 2026 Maple Leaf Library</p>

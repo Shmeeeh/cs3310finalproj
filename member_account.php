@@ -106,6 +106,7 @@
         <main>
         <section class="book-info">
             <h3>Borrow History</h3>
+            <hr>
             <form method="post">
                 <button type="submit" name="submit" value="current" class="blue">View Current Books</button>
                 <button type="submit" name="submit" value="history" class="blue">View Entire History</button>
