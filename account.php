@@ -130,11 +130,14 @@
         <section>
             <Form Method="post">
                 <select name="table" required>
-                    <Option value="CurrentBooks">Current Books</Option>
-                    <Option value="TransactionHistory">Transaction History</Option>
-                    <Option value="BookView">Books</Option>
-                    <Option value="EmployeeView">Employees</Option>
-                    <Option value="MemberView">Members</Option>
+                    <Option value="CurrentBooks" <?php if (($_POST["table"] ?? "") === "CurrentBooks") echo "selected"; ?>>Current Books</Option>
+                    <Option value="OverdueBooks" <?php if (($_POST["table"] ?? "") === "OverdueBooks") echo "selected"; ?>>Overdue Books</Option>
+                    <Option value="CurrentILL" <?php if (($_POST["table"] ?? "") === "CurrentILL") echo "selected"; ?>>Current ILLs</Option>
+                    <Option value="TransactionHistory" <?php if (($_POST["table"] ?? "") === "TransactionHistory") echo "selected"; ?>>Transaction History</Option>
+                    <Option value="BookView" <?php if (($_POST["table"] ?? "") === "BookView") echo "selected"; ?>>Books</Option>
+                    <Option value="EmployeeView" <?php if (($_POST["table"] ?? "") === "EmployeeView") echo "selected"; ?>>Employees</Option>
+                    <Option value="MemberView" <?php if (($_POST["table"] ?? "") === "MemberView") echo "selected"; ?>>Members</Option>
+                    <Option value="ProviderView" <?php if (($_POST["table"] ?? "") === "ProviderView") echo "selected"; ?>>Providers</Option>
                 </select>
                 <Input Type="submit" Name="submit" Value="Show result">
             </Form>
