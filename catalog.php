@@ -13,6 +13,8 @@
 
     $msg = "";
 
+    $stmt = null;
+
     //prevent errors when called later when not logged in
     $current = [];
     $member = [];
