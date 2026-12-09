@@ -47,7 +47,7 @@
             <h2>Add Book</h2>
                 <?=$errormsg?>
             <hr>
-            <form method="post" action="insert_book.php">
+            <form method="post" action="insert_book.php" enctype="multipart/form-data">
                 <div class="input">
                     <label for="name">Book Name:</label>
                     <input name="name" id="name" type="text" class="text-input" autocomplete="off" required></input>
@@ -84,6 +84,10 @@
                     <label for="restricted">Restricted:</label>
                     <input name="restricted" id="restricted" type="checkbox" class="text-input" autocomplete="off"></input>
                 </div>
+				<div class="input">				
+					<label for="image">Book cover image:</label>
+					<input type="file" id="image" name="myImage" accept="image/*" required />
+				</div>
                 <div class="buttons">
                     <button type="submit" name="submit" class="blue save">Submit</button>
                 </div>
