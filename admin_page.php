@@ -5,7 +5,7 @@ if (!isset($_SESSION["login"])) {
     header("Location: login.php");
     exit;
 }
-if ((!isset($_SESSION['privilege']) or ($_SESSION['privilege'] != "Admin"))) {
+if ((!isset($_SESSION['privilege']) or ($_SESSION['privilege'] !== "Admin"))) {
     header("Location: index.php");
     exit;
 }
@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         rel="stylesheet">
 </head>
 
-<body>
+<body class="page">
     <header>
         <h1>Account</h1>
         <nav>

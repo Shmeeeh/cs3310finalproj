@@ -1,0 +1,18 @@
+table {
+    border: 2px solid;
+    border-collapse: collapse;
+    font-size: 18px;
+    font-family: "Lato";
+    background-color: white;
+    margin: 10px;
+    text-align: center;
+}
+
+th, td {
+  border: 1px solid;
+  padding: 6px;
+}
+
+button {
+    padding: 10px
+}

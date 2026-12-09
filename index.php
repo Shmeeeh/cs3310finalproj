@@ -65,7 +65,7 @@
                         <form method='post' action='authenticate.php'>
                             <div class='input'>
                                 <label for='email'>Email:</label>
-                                <input name='email' id='email' type='text' class='text-input' required autocomplete='off'></input>
+                                <input name='email' id='email' type='email' class='text-input' required autocomplete='off'></input>
                             </div>
                             <div class='input'>
                                 <label for='password'>Password:</label>

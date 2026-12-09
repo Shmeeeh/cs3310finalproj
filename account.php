@@ -10,11 +10,94 @@
         exit;
     }
 
+    include("database_info.inc");
+    $conn = mysqli_connect($server, $username, $password, $database);
+    if (!$conn) {
+        die("Connection failed: " . mysqli_connect_error());
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        if ($_POST["submit"] === "renew") {
+            $id = (int) $_POST["id"];
+            $stmt = $conn->prepare("UPDATE BookLog SET TimesRenewed = TimesRenewed + 1 WHERE TransactionID = ?");
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            header("Location: account.php");
+            exit;
+        }
+        elseif ($_POST["submit"] === "return") {
+            $id = (int) $_POST["id"];
+            $date = date("Y-m-d");
+            $stmt = $conn->prepare("UPDATE BookLog SET DateReturned = ? WHERE TransactionID = ?");
+            $stmt->bind_param("si", $date, $id);
+            $stmt->execute();
+            header("Location: account.php");
+            exit;
+        }
+        else {
+            switch ($_POST['table']) {
+                case "TransactionHistory":
+                    $stmt = $conn->prepare("SELECT * FROM TransactionHistory ORDER BY TransactionID;");
+                    break;
+                case "BookView":
+                    $stmt = $conn->prepare("SELECT * FROM BookView;");
+                    break;
+                case "EmployeeView":
+                    $stmt = $conn->prepare("SELECT * FROM EmployeeView;");
+                    break;
+                case "MemberView":
+                    $stmt = $conn->prepare("SELECT * FROM MemberView;");
+                    break;
+                default:
+                    $stmt = $conn->prepare("SELECT * FROM CurrentBooks ORDER BY TransactionID;");
+            }
+        }
+        $stmt->execute();
+        $res = $stmt->get_result();
+    }
+    else {
+        $stmt = $conn->prepare("SELECT * FROM CurrentBooks ORDER BY TransactionID;");
+        $stmt->execute();
+        $res = $stmt->get_result();
+    }
+
     // basic database setup
     include("database_info.inc");
     $conn = mysqli_connect($server, $username, $password, $database);
     if (!$conn) {
         die("Connection failed: " . mysqli_connect_error());
+    }
+
+    function echo_table($res, $Head) {
+        echo ("<table>\n");
+        if ($Head) {
+            echo ("<tr>\n");
+            while ($fieldinfo = mysqli_fetch_field($res))
+                echo("<td><b>$fieldinfo->name</b></td>");
+            if (($_POST["table"] ?? "CurrentBooks") === "CurrentBooks") {
+                echo ("<td><b>Renew</b></td>
+                <td><b>Return</b></td>");
+            }
+            echo ("</tr>\n");
+        }
+        while ($row = $res->fetch_assoc()) {
+            echo ("<tr>\n");
+            $columns = array_keys($row);
+            foreach ($columns as $column) {
+                echo ("<td>{$row[$column]}</td>");
+            }
+            if (($_POST["table"] ?? "CurrentBooks") === "CurrentBooks") {
+                $id = $row["TransactionID"];
+                echo "<form method='post'>";
+                if ($row["TimesRenewed"] < 2) {
+                    echo "<td><button type='submit' name='submit' value='renew' class='blue'>Renew</button></td>";
+                }
+                echo "<td><button type='submit' name='submit' value='return' class='blue'>Return</button></td>
+                <input type='hidden' name='id' value='$id'></form>";
+            }
+            echo ("</tr>\n");
+        }
+        echo ("</table>\n");
     }
 ?>
 
@@ -23,6 +106,7 @@
     <head>
         <title>Account Manager</title>
         <link rel="stylesheet" href="styles/style.css">
+        <link rel="stylesheet" href="styles/account_style.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,26 +126,23 @@
             </nav>
         </header>
         <main>
-            <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</p>
-            <?=$_SESSION["privilege"]?>
-        <!-- This upcoming section should only show when session privilege == "Admin", free for now for debug purposes -->
+            <h2>Welcome, <b><?=$_SESSION["account"]["Name"]?></b>!</h2>
         <section>
-            <Form Method="post" Action="admin_page.php">
-                <!-- Should likely replace these with the Views, currently query is "SELECT * FROM (choice) -->
+            <Form Method="post">
                 <select name="table" required>
-                    <Option>Book</Option>
-                    <Option>BookLog</Option>
-                    <Option>Employee</Option>
-                    <Option>Library</Option>
-                    <Option>Member</Option>
-                    <Option>Provider</Option>
+                    <Option value="CurrentBooks">Current Books</Option>
+                    <Option value="TransactionHistory">Transaction History</Option>
+                    <Option value="BookView">Books</Option>
+                    <Option value="EmployeeView">Employees</Option>
+                    <Option value="MemberView">Members</Option>
                 </select>
                 <Input Type="submit" Name="submit" Value="Show result">
             </Form>
         </section>
+        <?php echo_table($res, true);?>
         </main>
         <footer>
-            <p>© 2026 Maple Leaf Library</a></p>
+            <p>© 2026 Maple Leaf Library</p>
         </footer>
     </body>
 </html>
