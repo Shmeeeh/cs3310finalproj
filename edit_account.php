@@ -43,7 +43,7 @@
             </nav>
         </header>
         <main class="content">
-            <section>
+            <section class="edit">
             <h2>Edit Account Info</h2>
                 <?=$errormsg?>
             <hr>
