@@ -43,10 +43,35 @@
         header("Location: add_book.php");
         exit;
     }
-    
-    $stmt = $conn->prepare("INSERT INTO Book (Name, Genre, ISBN, Author, Date, Copies, ProviderID, Location, Restricted) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssssiisi", $sanitized_n, $sanitized_g, $sanitized_i, $sanitized_a, $date, $copies, $provider, $sanitized_l, $restricted);
-    $stmt->execute();
+	
+	$finfo = new finfo(FILEINFO_MIME_TYPE);
+	$mimeType = $finfo->file($_FILES['myImage']['tmp_name']);
+	if($mimeType === 'image/jpeg'){
+	
+	if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['myImage'])) {
+		
+		$stmt = $conn->prepare("INSERT INTO Book (Name, Genre, ISBN, Author, Date, Copies, ProviderID, Location, Restricted) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+		$stmt->bind_param("sssssiisi", $sanitized_n, $sanitized_g, $sanitized_i, $sanitized_a, $date, $copies, $provider, $sanitized_l, $restricted);
+		
+		if($stmt->execute()){
+		
+		$BookID=$conn->insert_id;
+		
+		$targetDir = 'bookImages/';
+		$fileName = $BookID. '.jpeg';
+		$targetFilePath = $targetDir . $fileName;
+
+		if (move_uploaded_file($_FILES['myImage']['tmp_name'], $targetFilePath)) {
+			echo "Image uploaded successfully.";
+		} else {
+			echo "Error uploading image.";
+		}}}}
+		else{
+			$_SESSION["error"] = "Image must be a JPEG.";
+			header("Location: add_book.php");
+			exit;
+		}
+	
 
     $stmt->close();
     $conn->close();
