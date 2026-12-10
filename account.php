@@ -17,6 +17,7 @@
     }
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        //renewing or returning books from the current book list
         if ($_POST["submit"] === "renew") {
             $id = (int) $_POST["id"];
             $stmt = $conn->prepare("UPDATE BookLog SET TimesRenewed = TimesRenewed + 1 WHERE TransactionID = ?");
@@ -41,6 +42,8 @@
             $t = true;
             $b = true;
             $m = true;
+
+            //handling different table cases, so it won't filter by an id that doesn't occur in the table
             switch ($_POST['table']) {
                 case "TransactionHistory":
                     $instruction = "SELECT * FROM TransactionHistory";
@@ -49,7 +52,7 @@
                 case "BookView":
                     $instruction = "SELECT * FROM BookView";
                     $t = false;
-                    $b = false;
+                    $m = false;
                     break;
                 case "OverdueBooks":
                     $instruction = "SELECT * FROM OverdueBooks";
@@ -121,6 +124,7 @@
         die("Connection failed: " . mysqli_connect_error());
     }
 
+    //prints table. adds buttons for current book list
     function echo_table($res, $Head) {
         echo ("<table>\n");
         if ($Head) {
@@ -141,12 +145,19 @@
             }
             if (($_POST["table"] ?? "CurrentBooks") === "CurrentBooks") {
                 $id = $row["TransactionID"];
-                echo "<form method='post'>";
+                echo "<form method='post' id='renew-$id'>";
                 if ($row["TimesRenewed"] < 2) {
                     echo "<td><button type='submit' name='submit' value='renew' class='blue'>Renew</button></td>";
                 }
                 echo "<td><button type='submit' name='submit' value='return' class='blue'>Return</button></td>
                 <input type='hidden' name='id' value='$id'></form>";
+                echo "<script>
+                document.getElementById('renew-$id').addEventListener('submit', (e) => {
+                    if (!confirm('Are you sure you want to update this transaction?')) {
+                        e.preventDefault();
+                    }
+                });
+                </script>";
             }
             echo ("</tr>\n");
         }
